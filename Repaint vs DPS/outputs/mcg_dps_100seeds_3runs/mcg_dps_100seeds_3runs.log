@@ -1,0 +1,912 @@
+Device     : cuda
+T          : 1000  stride=10  (100 diffusion steps)
+Methods    : 2 (MCG z=0.04, DPS z=0.04)
+N seeds    : 100  x  3 repeats each
+Checkpoint : /root/Repaint_vs_DPS/checkpoints_linear/best_model_linear.pt
+Output dir : /root/Repaint_vs_DPS/results/mcg_dps_100seeds_3runs
+Loaded     : epoch 147  val_loss=0.00019  schedule=linear  noise_std=0.11619
+
+[001/100]  seed=0  test_idx=0  repeat=1/3
+  MCG z=0.04  : RMSE=0.0522  t=3.1s
+  DPS z=0.04  : RMSE=0.0322  t=2.5s
+[001/100]  seed=0  test_idx=0  repeat=2/3
+  MCG z=0.04  : RMSE=0.0791  t=2.6s
+  DPS z=0.04  : RMSE=0.0358  t=2.4s
+[001/100]  seed=0  test_idx=0  repeat=3/3
+  MCG z=0.04  : RMSE=0.0541  t=2.5s
+  DPS z=0.04  : RMSE=0.0561  t=2.5s
+[002/100]  seed=7  test_idx=7  repeat=1/3
+  MCG z=0.04  : RMSE=0.0733  t=2.7s
+  DPS z=0.04  : RMSE=0.0688  t=2.5s
+[002/100]  seed=7  test_idx=7  repeat=2/3
+  MCG z=0.04  : RMSE=0.0485  t=2.6s
+  DPS z=0.04  : RMSE=0.0331  t=2.5s
+[002/100]  seed=7  test_idx=7  repeat=3/3
+  MCG z=0.04  : RMSE=0.1104  t=2.6s
+  DPS z=0.04  : RMSE=0.0333  t=2.5s
+[003/100]  seed=14  test_idx=14  repeat=1/3
+  MCG z=0.04  : RMSE=0.0702  t=2.6s
+  DPS z=0.04  : RMSE=0.0704  t=2.5s
+[003/100]  seed=14  test_idx=14  repeat=2/3
+  MCG z=0.04  : RMSE=0.0693  t=2.5s
+  DPS z=0.04  : RMSE=0.0794  t=2.5s
+[003/100]  seed=14  test_idx=14  repeat=3/3
+  MCG z=0.04  : RMSE=0.1077  t=2.5s
+  DPS z=0.04  : RMSE=0.0563  t=2.4s
+[004/100]  seed=21  test_idx=21  repeat=1/3
+  MCG z=0.04  : RMSE=0.0663  t=2.5s
+  DPS z=0.04  : RMSE=0.0488  t=2.6s
+[004/100]  seed=21  test_idx=21  repeat=2/3
+  MCG z=0.04  : RMSE=0.0729  t=2.6s
+  DPS z=0.04  : RMSE=0.0572  t=2.5s
+[004/100]  seed=21  test_idx=21  repeat=3/3
+  MCG z=0.04  : RMSE=0.0723  t=2.6s
+  DPS z=0.04  : RMSE=0.0470  t=2.5s
+[005/100]  seed=28  test_idx=28  repeat=1/3
+  MCG z=0.04  : RMSE=0.0514  t=2.6s
+  DPS z=0.04  : RMSE=0.0337  t=2.5s
+[005/100]  seed=28  test_idx=28  repeat=2/3
+  MCG z=0.04  : RMSE=0.0587  t=2.5s
+  DPS z=0.04  : RMSE=0.0299  t=2.4s
+[005/100]  seed=28  test_idx=28  repeat=3/3
+  MCG z=0.04  : RMSE=0.0464  t=2.5s
+  DPS z=0.04  : RMSE=0.0463  t=2.5s
+[006/100]  seed=35  test_idx=35  repeat=1/3
+  MCG z=0.04  : RMSE=0.0286  t=2.5s
+  DPS z=0.04  : RMSE=0.0458  t=2.5s
+[006/100]  seed=35  test_idx=35  repeat=2/3
+  MCG z=0.04  : RMSE=0.0716  t=2.5s
+  DPS z=0.04  : RMSE=0.0378  t=2.5s
+[006/100]  seed=35  test_idx=35  repeat=3/3
+  MCG z=0.04  : RMSE=0.0554  t=2.6s
+  DPS z=0.04  : RMSE=0.0593  t=2.5s
+[007/100]  seed=42  test_idx=42  repeat=1/3
+  MCG z=0.04  : RMSE=0.0379  t=2.6s
+  DPS z=0.04  : RMSE=0.0287  t=2.5s
+[007/100]  seed=42  test_idx=42  repeat=2/3
+  MCG z=0.04  : RMSE=0.0321  t=2.5s
+  DPS z=0.04  : RMSE=0.0283  t=2.5s
+[007/100]  seed=42  test_idx=42  repeat=3/3
+  MCG z=0.04  : RMSE=0.0399  t=2.6s
+  DPS z=0.04  : RMSE=0.0653  t=2.5s
+[008/100]  seed=49  test_idx=49  repeat=1/3
+  MCG z=0.04  : RMSE=0.0541  t=2.5s
+  DPS z=0.04  : RMSE=0.0931  t=2.4s
+[008/100]  seed=49  test_idx=49  repeat=2/3
+  MCG z=0.04  : RMSE=0.1433  t=2.5s
+  DPS z=0.04  : RMSE=0.1034  t=2.5s
+[008/100]  seed=49  test_idx=49  repeat=3/3
+  MCG z=0.04  : RMSE=0.0731  t=2.6s
+  DPS z=0.04  : RMSE=0.1307  t=2.5s
+[009/100]  seed=56  test_idx=56  repeat=1/3
+  MCG z=0.04  : RMSE=0.0284  t=2.6s
+  DPS z=0.04  : RMSE=0.0396  t=2.4s
+[009/100]  seed=56  test_idx=56  repeat=2/3
+  MCG z=0.04  : RMSE=0.0338  t=2.4s
+  DPS z=0.04  : RMSE=0.0268  t=2.5s
+[009/100]  seed=56  test_idx=56  repeat=3/3
+  MCG z=0.04  : RMSE=0.0280  t=2.6s
+  DPS z=0.04  : RMSE=0.0283  t=2.5s
+[010/100]  seed=63  test_idx=63  repeat=1/3
+  MCG z=0.04  : RMSE=0.0275  t=2.2s
+  DPS z=0.04  : RMSE=0.0265  t=2.4s
+[010/100]  seed=63  test_idx=63  repeat=2/3
+  MCG z=0.04  : RMSE=0.0269  t=2.5s
+  DPS z=0.04  : RMSE=0.0424  t=2.5s
+[010/100]  seed=63  test_idx=63  repeat=3/3
+  MCG z=0.04  : RMSE=0.0349  t=2.5s
+  DPS z=0.04  : RMSE=0.0403  t=2.4s
+[011/100]  seed=70  test_idx=70  repeat=1/3
+  MCG z=0.04  : RMSE=0.0507  t=2.5s
+  DPS z=0.04  : RMSE=0.0414  t=2.6s
+[011/100]  seed=70  test_idx=70  repeat=2/3
+  MCG z=0.04  : RMSE=0.0423  t=2.6s
+  DPS z=0.04  : RMSE=0.0774  t=2.5s
+[011/100]  seed=70  test_idx=70  repeat=3/3
+  MCG z=0.04  : RMSE=0.0234  t=2.6s
+  DPS z=0.04  : RMSE=0.0457  t=2.6s
+[012/100]  seed=77  test_idx=77  repeat=1/3
+  MCG z=0.04  : RMSE=0.0778  t=2.6s
+  DPS z=0.04  : RMSE=0.0257  t=2.5s
+[012/100]  seed=77  test_idx=77  repeat=2/3
+  MCG z=0.04  : RMSE=0.0470  t=2.7s
+  DPS z=0.04  : RMSE=0.0471  t=2.6s
+[012/100]  seed=77  test_idx=77  repeat=3/3
+  MCG z=0.04  : RMSE=0.0434  t=2.6s
+  DPS z=0.04  : RMSE=0.0419  t=2.7s
+[013/100]  seed=84  test_idx=84  repeat=1/3
+  MCG z=0.04  : RMSE=0.0465  t=2.6s
+  DPS z=0.04  : RMSE=0.0524  t=2.5s
+[013/100]  seed=84  test_idx=84  repeat=2/3
+  MCG z=0.04  : RMSE=0.0496  t=2.6s
+  DPS z=0.04  : RMSE=0.0647  t=2.4s
+[013/100]  seed=84  test_idx=84  repeat=3/3
+  MCG z=0.04  : RMSE=0.0297  t=2.5s
+  DPS z=0.04  : RMSE=0.0449  t=2.6s
+[014/100]  seed=91  test_idx=91  repeat=1/3
+  MCG z=0.04  : RMSE=0.0372  t=2.6s
+  DPS z=0.04  : RMSE=0.0400  t=2.6s
+[014/100]  seed=91  test_idx=91  repeat=2/3
+  MCG z=0.04  : RMSE=0.0597  t=2.6s
+  DPS z=0.04  : RMSE=0.0477  t=2.5s
+[014/100]  seed=91  test_idx=91  repeat=3/3
+  MCG z=0.04  : RMSE=0.1157  t=2.5s
+  DPS z=0.04  : RMSE=0.0608  t=2.5s
+[015/100]  seed=98  test_idx=98  repeat=1/3
+  MCG z=0.04  : RMSE=0.0476  t=2.6s
+  DPS z=0.04  : RMSE=0.0348  t=2.6s
+[015/100]  seed=98  test_idx=98  repeat=2/3
+  MCG z=0.04  : RMSE=0.0601  t=2.6s
+  DPS z=0.04  : RMSE=0.0358  t=2.6s
+[015/100]  seed=98  test_idx=98  repeat=3/3
+  MCG z=0.04  : RMSE=0.0543  t=2.6s
+  DPS z=0.04  : RMSE=0.0379  t=2.6s
+[016/100]  seed=105  test_idx=105  repeat=1/3
+  MCG z=0.04  : RMSE=0.0328  t=2.6s
+  DPS z=0.04  : RMSE=0.0304  t=2.5s
+[016/100]  seed=105  test_idx=105  repeat=2/3
+  MCG z=0.04  : RMSE=0.0236  t=2.6s
+  DPS z=0.04  : RMSE=0.0541  t=2.5s
+[016/100]  seed=105  test_idx=105  repeat=3/3
+  MCG z=0.04  : RMSE=0.0301  t=2.6s
+  DPS z=0.04  : RMSE=0.0533  t=2.5s
+[017/100]  seed=112  test_idx=112  repeat=1/3
+  MCG z=0.04  : RMSE=0.0273  t=2.5s
+  DPS z=0.04  : RMSE=0.0283  t=2.5s
+[017/100]  seed=112  test_idx=112  repeat=2/3
+  MCG z=0.04  : RMSE=0.0197  t=2.7s
+  DPS z=0.04  : RMSE=0.0453  t=2.8s
+[017/100]  seed=112  test_idx=112  repeat=3/3
+  MCG z=0.04  : RMSE=0.0270  t=2.6s
+  DPS z=0.04  : RMSE=0.0504  t=2.5s
+[018/100]  seed=119  test_idx=119  repeat=1/3
+  MCG z=0.04  : RMSE=0.0344  t=2.6s
+  DPS z=0.04  : RMSE=0.0405  t=2.6s
+[018/100]  seed=119  test_idx=119  repeat=2/3
+  MCG z=0.04  : RMSE=0.0391  t=2.6s
+  DPS z=0.04  : RMSE=0.0379  t=2.5s
+[018/100]  seed=119  test_idx=119  repeat=3/3
+  MCG z=0.04  : RMSE=0.0329  t=2.6s
+  DPS z=0.04  : RMSE=0.0597  t=2.6s
+[019/100]  seed=126  test_idx=126  repeat=1/3
+  MCG z=0.04  : RMSE=0.0375  t=2.5s
+  DPS z=0.04  : RMSE=0.0403  t=2.5s
+[019/100]  seed=126  test_idx=126  repeat=2/3
+  MCG z=0.04  : RMSE=0.0199  t=2.6s
+  DPS z=0.04  : RMSE=0.0556  t=2.5s
+[019/100]  seed=126  test_idx=126  repeat=3/3
+  MCG z=0.04  : RMSE=0.0288  t=2.6s
+  DPS z=0.04  : RMSE=0.0285  t=2.6s
+[020/100]  seed=133  test_idx=133  repeat=1/3
+  MCG z=0.04  : RMSE=0.0718  t=2.6s
+  DPS z=0.04  : RMSE=0.0759  t=2.5s
+[020/100]  seed=133  test_idx=133  repeat=2/3
+  MCG z=0.04  : RMSE=0.0419  t=2.5s
+  DPS z=0.04  : RMSE=0.0632  t=2.6s
+[020/100]  seed=133  test_idx=133  repeat=3/3
+  MCG z=0.04  : RMSE=0.0820  t=2.6s
+  DPS z=0.04  : RMSE=0.0361  t=2.5s
+[021/100]  seed=140  test_idx=140  repeat=1/3
+  MCG z=0.04  : RMSE=0.0244  t=2.6s
+  DPS z=0.04  : RMSE=0.0499  t=2.5s
+[021/100]  seed=140  test_idx=140  repeat=2/3
+  MCG z=0.04  : RMSE=0.0377  t=2.6s
+  DPS z=0.04  : RMSE=0.0510  t=2.5s
+[021/100]  seed=140  test_idx=140  repeat=3/3
+  MCG z=0.04  : RMSE=0.0536  t=2.6s
+  DPS z=0.04  : RMSE=0.0418  t=2.5s
+[022/100]  seed=147  test_idx=147  repeat=1/3
+  MCG z=0.04  : RMSE=0.0715  t=2.6s
+  DPS z=0.04  : RMSE=0.0666  t=2.5s
+[022/100]  seed=147  test_idx=147  repeat=2/3
+  MCG z=0.04  : RMSE=0.0902  t=2.6s
+  DPS z=0.04  : RMSE=0.0818  t=2.4s
+[022/100]  seed=147  test_idx=147  repeat=3/3
+  MCG z=0.04  : RMSE=0.0549  t=2.5s
+  DPS z=0.04  : RMSE=0.1046  t=2.5s
+[023/100]  seed=154  test_idx=154  repeat=1/3
+  MCG z=0.04  : RMSE=0.0422  t=2.6s
+  DPS z=0.04  : RMSE=0.0832  t=2.5s
+[023/100]  seed=154  test_idx=154  repeat=2/3
+  MCG z=0.04  : RMSE=0.0714  t=2.6s
+  DPS z=0.04  : RMSE=0.0890  t=2.5s
+[023/100]  seed=154  test_idx=154  repeat=3/3
+  MCG z=0.04  : RMSE=0.0812  t=2.5s
+  DPS z=0.04  : RMSE=0.0602  t=2.4s
+[024/100]  seed=161  test_idx=161  repeat=1/3
+  MCG z=0.04  : RMSE=0.0606  t=2.6s
+  DPS z=0.04  : RMSE=0.0575  t=2.5s
+[024/100]  seed=161  test_idx=161  repeat=2/3
+  MCG z=0.04  : RMSE=0.0747  t=2.5s
+  DPS z=0.04  : RMSE=0.0774  t=2.5s
+[024/100]  seed=161  test_idx=161  repeat=3/3
+  MCG z=0.04  : RMSE=0.0440  t=2.4s
+  DPS z=0.04  : RMSE=0.0325  t=2.4s
+[025/100]  seed=168  test_idx=168  repeat=1/3
+  MCG z=0.04  : RMSE=0.0407  t=2.5s
+  DPS z=0.04  : RMSE=0.0436  t=2.4s
+[025/100]  seed=168  test_idx=168  repeat=2/3
+  MCG z=0.04  : RMSE=0.0615  t=2.6s
+  DPS z=0.04  : RMSE=0.0418  t=2.5s
+[025/100]  seed=168  test_idx=168  repeat=3/3
+  MCG z=0.04  : RMSE=0.0394  t=2.5s
+  DPS z=0.04  : RMSE=0.0480  t=2.5s
+[026/100]  seed=175  test_idx=175  repeat=1/3
+  MCG z=0.04  : RMSE=0.0552  t=2.5s
+  DPS z=0.04  : RMSE=0.0708  t=2.5s
+[026/100]  seed=175  test_idx=175  repeat=2/3
+  MCG z=0.04  : RMSE=0.0765  t=2.5s
+  DPS z=0.04  : RMSE=0.1077  t=2.5s
+[026/100]  seed=175  test_idx=175  repeat=3/3
+  MCG z=0.04  : RMSE=0.0594  t=2.7s
+  DPS z=0.04  : RMSE=0.0533  t=2.8s
+[027/100]  seed=182  test_idx=182  repeat=1/3
+  MCG z=0.04  : RMSE=0.0231  t=2.5s
+  DPS z=0.04  : RMSE=0.0166  t=2.4s
+[027/100]  seed=182  test_idx=182  repeat=2/3
+  MCG z=0.04  : RMSE=0.0197  t=2.6s
+  DPS z=0.04  : RMSE=0.0264  t=2.5s
+[027/100]  seed=182  test_idx=182  repeat=3/3
+  MCG z=0.04  : RMSE=0.0142  t=2.5s
+  DPS z=0.04  : RMSE=0.0159  t=2.4s
+[028/100]  seed=189  test_idx=189  repeat=1/3
+  MCG z=0.04  : RMSE=0.0374  t=2.5s
+  DPS z=0.04  : RMSE=0.0376  t=2.5s
+[028/100]  seed=189  test_idx=189  repeat=2/3
+  MCG z=0.04  : RMSE=0.0223  t=2.5s
+  DPS z=0.04  : RMSE=0.0291  t=2.5s
+[028/100]  seed=189  test_idx=189  repeat=3/3
+  MCG z=0.04  : RMSE=0.0350  t=2.6s
+  DPS z=0.04  : RMSE=0.0328  t=2.5s
+[029/100]  seed=196  test_idx=196  repeat=1/3
+  MCG z=0.04  : RMSE=0.0689  t=2.6s
+  DPS z=0.04  : RMSE=0.0509  t=2.5s
+[029/100]  seed=196  test_idx=196  repeat=2/3
+  MCG z=0.04  : RMSE=0.0705  t=2.5s
+  DPS z=0.04  : RMSE=0.0465  t=2.5s
+[029/100]  seed=196  test_idx=196  repeat=3/3
+  MCG z=0.04  : RMSE=0.0601  t=2.6s
+  DPS z=0.04  : RMSE=0.0466  t=2.5s
+[030/100]  seed=203  test_idx=203  repeat=1/3
+  MCG z=0.04  : RMSE=0.0289  t=2.5s
+  DPS z=0.04  : RMSE=0.0450  t=2.6s
+[030/100]  seed=203  test_idx=203  repeat=2/3
+  MCG z=0.04  : RMSE=0.0478  t=2.4s
+  DPS z=0.04  : RMSE=0.0232  t=2.5s
+[030/100]  seed=203  test_idx=203  repeat=3/3
+  MCG z=0.04  : RMSE=0.1151  t=2.6s
+  DPS z=0.04  : RMSE=0.0382  t=2.5s
+[031/100]  seed=210  test_idx=210  repeat=1/3
+  MCG z=0.04  : RMSE=0.0669  t=2.4s
+  DPS z=0.04  : RMSE=0.0682  t=2.5s
+[031/100]  seed=210  test_idx=210  repeat=2/3
+  MCG z=0.04  : RMSE=0.0660  t=2.3s
+  DPS z=0.04  : RMSE=0.0646  t=2.3s
+[031/100]  seed=210  test_idx=210  repeat=3/3
+  MCG z=0.04  : RMSE=0.0834  t=2.2s
+  DPS z=0.04  : RMSE=0.0920  t=2.4s
+[032/100]  seed=217  test_idx=217  repeat=1/3
+  MCG z=0.04  : RMSE=0.0469  t=2.5s
+  DPS z=0.04  : RMSE=0.0657  t=2.5s
+[032/100]  seed=217  test_idx=217  repeat=2/3
+  MCG z=0.04  : RMSE=0.0605  t=2.6s
+  DPS z=0.04  : RMSE=0.0636  t=2.6s
+[032/100]  seed=217  test_idx=217  repeat=3/3
+  MCG z=0.04  : RMSE=0.0519  t=2.6s
+  DPS z=0.04  : RMSE=0.0681  t=2.4s
+[033/100]  seed=224  test_idx=224  repeat=1/3
+  MCG z=0.04  : RMSE=0.0420  t=2.7s
+  DPS z=0.04  : RMSE=0.0601  t=2.5s
+[033/100]  seed=224  test_idx=224  repeat=2/3
+  MCG z=0.04  : RMSE=0.0364  t=2.3s
+  DPS z=0.04  : RMSE=0.0478  t=2.4s
+[033/100]  seed=224  test_idx=224  repeat=3/3
+  MCG z=0.04  : RMSE=0.0384  t=2.5s
+  DPS z=0.04  : RMSE=0.0417  t=2.7s
+[034/100]  seed=231  test_idx=231  repeat=1/3
+  MCG z=0.04  : RMSE=0.1228  t=3.1s
+  DPS z=0.04  : RMSE=0.0965  t=2.5s
+[034/100]  seed=231  test_idx=231  repeat=2/3
+  MCG z=0.04  : RMSE=0.0801  t=2.7s
+  DPS z=0.04  : RMSE=0.0428  t=2.8s
+[034/100]  seed=231  test_idx=231  repeat=3/3
+  MCG z=0.04  : RMSE=0.0538  t=2.7s
+  DPS z=0.04  : RMSE=0.1308  t=2.7s
+[035/100]  seed=238  test_idx=238  repeat=1/3
+  MCG z=0.04  : RMSE=0.0474  t=2.8s
+  DPS z=0.04  : RMSE=0.0414  t=2.7s
+[035/100]  seed=238  test_idx=238  repeat=2/3
+  MCG z=0.04  : RMSE=0.0356  t=2.8s
+  DPS z=0.04  : RMSE=0.0501  t=2.7s
+[035/100]  seed=238  test_idx=238  repeat=3/3
+  MCG z=0.04  : RMSE=0.0556  t=2.8s
+  DPS z=0.04  : RMSE=0.0504  t=2.6s
+[036/100]  seed=245  test_idx=245  repeat=1/3
+  MCG z=0.04  : RMSE=0.0765  t=2.7s
+  DPS z=0.04  : RMSE=0.0772  t=2.6s
+[036/100]  seed=245  test_idx=245  repeat=2/3
+  MCG z=0.04  : RMSE=0.0863  t=2.7s
+  DPS z=0.04  : RMSE=0.0460  t=2.6s
+[036/100]  seed=245  test_idx=245  repeat=3/3
+  MCG z=0.04  : RMSE=0.0556  t=2.7s
+  DPS z=0.04  : RMSE=0.0675  t=2.6s
+[037/100]  seed=252  test_idx=252  repeat=1/3
+  MCG z=0.04  : RMSE=0.0518  t=2.6s
+  DPS z=0.04  : RMSE=0.0410  t=2.7s
+[037/100]  seed=252  test_idx=252  repeat=2/3
+  MCG z=0.04  : RMSE=0.0430  t=2.7s
+  DPS z=0.04  : RMSE=0.0404  t=2.7s
+[037/100]  seed=252  test_idx=252  repeat=3/3
+  MCG z=0.04  : RMSE=0.0395  t=2.7s
+  DPS z=0.04  : RMSE=0.0438  t=2.7s
+[038/100]  seed=259  test_idx=259  repeat=1/3
+  MCG z=0.04  : RMSE=0.0528  t=2.7s
+  DPS z=0.04  : RMSE=0.0778  t=2.6s
+[038/100]  seed=259  test_idx=259  repeat=2/3
+  MCG z=0.04  : RMSE=0.0556  t=2.7s
+  DPS z=0.04  : RMSE=0.0446  t=2.6s
+[038/100]  seed=259  test_idx=259  repeat=3/3
+  MCG z=0.04  : RMSE=0.0429  t=2.5s
+  DPS z=0.04  : RMSE=0.0709  t=2.3s
+[039/100]  seed=266  test_idx=266  repeat=1/3
+  MCG z=0.04  : RMSE=0.0612  t=2.6s
+  DPS z=0.04  : RMSE=0.0796  t=2.6s
+[039/100]  seed=266  test_idx=266  repeat=2/3
+  MCG z=0.04  : RMSE=0.0495  t=2.7s
+  DPS z=0.04  : RMSE=0.0558  t=2.7s
+[039/100]  seed=266  test_idx=266  repeat=3/3
+  MCG z=0.04  : RMSE=0.0529  t=2.8s
+  DPS z=0.04  : RMSE=0.0683  t=2.7s
+[040/100]  seed=273  test_idx=273  repeat=1/3
+  MCG z=0.04  : RMSE=0.0833  t=2.7s
+  DPS z=0.04  : RMSE=0.0445  t=2.6s
+[040/100]  seed=273  test_idx=273  repeat=2/3
+  MCG z=0.04  : RMSE=0.0364  t=2.7s
+  DPS z=0.04  : RMSE=0.0514  t=2.7s
+[040/100]  seed=273  test_idx=273  repeat=3/3
+  MCG z=0.04  : RMSE=0.0434  t=2.7s
+  DPS z=0.04  : RMSE=0.0771  t=2.7s
+[041/100]  seed=280  test_idx=280  repeat=1/3
+  MCG z=0.04  : RMSE=0.0431  t=2.6s
+  DPS z=0.04  : RMSE=0.0661  t=2.6s
+[041/100]  seed=280  test_idx=280  repeat=2/3
+  MCG z=0.04  : RMSE=0.0249  t=2.7s
+  DPS z=0.04  : RMSE=0.0345  t=2.7s
+[041/100]  seed=280  test_idx=280  repeat=3/3
+  MCG z=0.04  : RMSE=0.0398  t=2.7s
+  DPS z=0.04  : RMSE=0.0568  t=2.7s
+[042/100]  seed=287  test_idx=287  repeat=1/3
+  MCG z=0.04  : RMSE=0.0620  t=2.8s
+  DPS z=0.04  : RMSE=0.0413  t=2.6s
+[042/100]  seed=287  test_idx=287  repeat=2/3
+  MCG z=0.04  : RMSE=0.0496  t=2.7s
+  DPS z=0.04  : RMSE=0.0804  t=2.6s
+[042/100]  seed=287  test_idx=287  repeat=3/3
+  MCG z=0.04  : RMSE=0.0451  t=2.7s
+  DPS z=0.04  : RMSE=0.0336  t=2.7s
+[043/100]  seed=294  test_idx=294  repeat=1/3
+  MCG z=0.04  : RMSE=0.1050  t=2.8s
+  DPS z=0.04  : RMSE=0.0837  t=2.7s
+[043/100]  seed=294  test_idx=294  repeat=2/3
+  MCG z=0.04  : RMSE=0.0921  t=2.8s
+  DPS z=0.04  : RMSE=0.0907  t=2.7s
+[043/100]  seed=294  test_idx=294  repeat=3/3
+  MCG z=0.04  : RMSE=0.0785  t=2.7s
+  DPS z=0.04  : RMSE=0.0545  t=2.7s
+[044/100]  seed=301  test_idx=301  repeat=1/3
+  MCG z=0.04  : RMSE=0.0433  t=2.6s
+  DPS z=0.04  : RMSE=0.0436  t=2.6s
+[044/100]  seed=301  test_idx=301  repeat=2/3
+  MCG z=0.04  : RMSE=0.0313  t=2.7s
+  DPS z=0.04  : RMSE=0.0471  t=2.6s
+[044/100]  seed=301  test_idx=301  repeat=3/3
+  MCG z=0.04  : RMSE=0.0509  t=2.7s
+  DPS z=0.04  : RMSE=0.0279  t=2.7s
+[045/100]  seed=308  test_idx=308  repeat=1/3
+  MCG z=0.04  : RMSE=0.0305  t=2.7s
+  DPS z=0.04  : RMSE=0.0765  t=2.7s
+[045/100]  seed=308  test_idx=308  repeat=2/3
+  MCG z=0.04  : RMSE=0.0257  t=2.5s
+  DPS z=0.04  : RMSE=0.0560  t=2.6s
+[045/100]  seed=308  test_idx=308  repeat=3/3
+  MCG z=0.04  : RMSE=0.0705  t=2.6s
+  DPS z=0.04  : RMSE=0.0534  t=2.7s
+[046/100]  seed=315  test_idx=315  repeat=1/3
+  MCG z=0.04  : RMSE=0.0290  t=2.7s
+  DPS z=0.04  : RMSE=0.0619  t=2.6s
+[046/100]  seed=315  test_idx=315  repeat=2/3
+  MCG z=0.04  : RMSE=0.0551  t=2.6s
+  DPS z=0.04  : RMSE=0.0503  t=2.7s
+[046/100]  seed=315  test_idx=315  repeat=3/3
+  MCG z=0.04  : RMSE=0.0380  t=2.7s
+  DPS z=0.04  : RMSE=0.0604  t=2.7s
+[047/100]  seed=322  test_idx=322  repeat=1/3
+  MCG z=0.04  : RMSE=0.0384  t=2.6s
+  DPS z=0.04  : RMSE=0.0516  t=2.7s
+[047/100]  seed=322  test_idx=322  repeat=2/3
+  MCG z=0.04  : RMSE=0.0253  t=2.8s
+  DPS z=0.04  : RMSE=0.0377  t=2.7s
+[047/100]  seed=322  test_idx=322  repeat=3/3
+  MCG z=0.04  : RMSE=0.0649  t=2.9s
+  DPS z=0.04  : RMSE=0.0474  t=2.7s
+[048/100]  seed=329  test_idx=329  repeat=1/3
+  MCG z=0.04  : RMSE=0.0381  t=2.8s
+  DPS z=0.04  : RMSE=0.0554  t=2.7s
+[048/100]  seed=329  test_idx=329  repeat=2/3
+  MCG z=0.04  : RMSE=0.0667  t=2.7s
+  DPS z=0.04  : RMSE=0.0464  t=2.7s
+[048/100]  seed=329  test_idx=329  repeat=3/3
+  MCG z=0.04  : RMSE=0.0525  t=2.8s
+  DPS z=0.04  : RMSE=0.0256  t=2.6s
+[049/100]  seed=336  test_idx=336  repeat=1/3
+  MCG z=0.04  : RMSE=0.0663  t=2.7s
+  DPS z=0.04  : RMSE=0.0700  t=2.6s
+[049/100]  seed=336  test_idx=336  repeat=2/3
+  MCG z=0.04  : RMSE=0.1007  t=2.7s
+  DPS z=0.04  : RMSE=0.0625  t=2.7s
+[049/100]  seed=336  test_idx=336  repeat=3/3
+  MCG z=0.04  : RMSE=0.0929  t=2.9s
+  DPS z=0.04  : RMSE=0.1002  t=2.7s
+[050/100]  seed=343  test_idx=343  repeat=1/3
+  MCG z=0.04  : RMSE=0.1270  t=2.7s
+  DPS z=0.04  : RMSE=0.0595  t=2.4s
+[050/100]  seed=343  test_idx=343  repeat=2/3
+  MCG z=0.04  : RMSE=0.0859  t=2.5s
+  DPS z=0.04  : RMSE=0.0344  t=2.7s
+[050/100]  seed=343  test_idx=343  repeat=3/3
+  MCG z=0.04  : RMSE=0.0451  t=2.4s
+  DPS z=0.04  : RMSE=0.0644  t=2.7s
+[051/100]  seed=350  test_idx=350  repeat=1/3
+  MCG z=0.04  : RMSE=0.1000  t=2.7s
+  DPS z=0.04  : RMSE=0.0422  t=2.7s
+[051/100]  seed=350  test_idx=350  repeat=2/3
+  MCG z=0.04  : RMSE=0.1295  t=2.7s
+  DPS z=0.04  : RMSE=0.1109  t=2.7s
+[051/100]  seed=350  test_idx=350  repeat=3/3
+  MCG z=0.04  : RMSE=0.0434  t=2.8s
+  DPS z=0.04  : RMSE=0.0791  t=2.7s
+[052/100]  seed=357  test_idx=357  repeat=1/3
+  MCG z=0.04  : RMSE=0.0468  t=2.7s
+  DPS z=0.04  : RMSE=0.0494  t=2.7s
+[052/100]  seed=357  test_idx=357  repeat=2/3
+  MCG z=0.04  : RMSE=0.0553  t=2.6s
+  DPS z=0.04  : RMSE=0.0592  t=2.6s
+[052/100]  seed=357  test_idx=357  repeat=3/3
+  MCG z=0.04  : RMSE=0.0598  t=2.7s
+  DPS z=0.04  : RMSE=0.0790  t=2.7s
+[053/100]  seed=364  test_idx=364  repeat=1/3
+  MCG z=0.04  : RMSE=0.0830  t=2.7s
+  DPS z=0.04  : RMSE=0.0737  t=2.7s
+[053/100]  seed=364  test_idx=364  repeat=2/3
+  MCG z=0.04  : RMSE=0.0730  t=2.7s
+  DPS z=0.04  : RMSE=0.0965  t=2.6s
+[053/100]  seed=364  test_idx=364  repeat=3/3
+  MCG z=0.04  : RMSE=0.0862  t=2.7s
+  DPS z=0.04  : RMSE=0.0516  t=2.6s
+[054/100]  seed=371  test_idx=371  repeat=1/3
+  MCG z=0.04  : RMSE=0.0698  t=2.8s
+  DPS z=0.04  : RMSE=0.0635  t=2.7s
+[054/100]  seed=371  test_idx=371  repeat=2/3
+  MCG z=0.04  : RMSE=0.0654  t=2.7s
+  DPS z=0.04  : RMSE=0.0758  t=2.7s
+[054/100]  seed=371  test_idx=371  repeat=3/3
+  MCG z=0.04  : RMSE=0.0576  t=2.7s
+  DPS z=0.04  : RMSE=0.0708  t=2.7s
+[055/100]  seed=378  test_idx=378  repeat=1/3
+  MCG z=0.04  : RMSE=0.0596  t=2.8s
+  DPS z=0.04  : RMSE=0.0825  t=2.7s
+[055/100]  seed=378  test_idx=378  repeat=2/3
+  MCG z=0.04  : RMSE=0.0515  t=2.8s
+  DPS z=0.04  : RMSE=0.0587  t=2.6s
+[055/100]  seed=378  test_idx=378  repeat=3/3
+  MCG z=0.04  : RMSE=0.0742  t=2.7s
+  DPS z=0.04  : RMSE=0.0319  t=2.6s
+[056/100]  seed=385  test_idx=385  repeat=1/3
+  MCG z=0.04  : RMSE=0.0384  t=2.9s
+  DPS z=0.04  : RMSE=0.0472  t=2.7s
+[056/100]  seed=385  test_idx=385  repeat=2/3
+  MCG z=0.04  : RMSE=0.0402  t=2.7s
+  DPS z=0.04  : RMSE=0.0324  t=2.7s
+[056/100]  seed=385  test_idx=385  repeat=3/3
+  MCG z=0.04  : RMSE=0.0385  t=2.7s
+  DPS z=0.04  : RMSE=0.0367  t=2.5s
+[057/100]  seed=392  test_idx=392  repeat=1/3
+  MCG z=0.04  : RMSE=0.1140  t=2.6s
+  DPS z=0.04  : RMSE=0.0744  t=2.7s
+[057/100]  seed=392  test_idx=392  repeat=2/3
+  MCG z=0.04  : RMSE=0.0580  t=2.8s
+  DPS z=0.04  : RMSE=0.0640  t=2.8s
+[057/100]  seed=392  test_idx=392  repeat=3/3
+  MCG z=0.04  : RMSE=0.0534  t=2.7s
+  DPS z=0.04  : RMSE=0.0551  t=2.6s
+[058/100]  seed=399  test_idx=399  repeat=1/3
+  MCG z=0.04  : RMSE=0.0495  t=2.6s
+  DPS z=0.04  : RMSE=0.0567  t=2.7s
+[058/100]  seed=399  test_idx=399  repeat=2/3
+  MCG z=0.04  : RMSE=0.0739  t=2.7s
+  DPS z=0.04  : RMSE=0.0701  t=2.7s
+[058/100]  seed=399  test_idx=399  repeat=3/3
+  MCG z=0.04  : RMSE=0.0736  t=2.8s
+  DPS z=0.04  : RMSE=0.0631  t=2.7s
+[059/100]  seed=406  test_idx=406  repeat=1/3
+  MCG z=0.04  : RMSE=0.0649  t=2.7s
+  DPS z=0.04  : RMSE=0.0819  t=2.8s
+[059/100]  seed=406  test_idx=406  repeat=2/3
+  MCG z=0.04  : RMSE=0.0502  t=2.9s
+  DPS z=0.04  : RMSE=0.0628  t=2.7s
+[059/100]  seed=406  test_idx=406  repeat=3/3
+  MCG z=0.04  : RMSE=0.0695  t=2.8s
+  DPS z=0.04  : RMSE=0.0667  t=2.6s
+[060/100]  seed=413  test_idx=413  repeat=1/3
+  MCG z=0.04  : RMSE=0.0488  t=2.7s
+  DPS z=0.04  : RMSE=0.0564  t=2.4s
+[060/100]  seed=413  test_idx=413  repeat=2/3
+  MCG z=0.04  : RMSE=0.0482  t=2.7s
+  DPS z=0.04  : RMSE=0.0252  t=2.6s
+[060/100]  seed=413  test_idx=413  repeat=3/3
+  MCG z=0.04  : RMSE=0.0470  t=2.8s
+  DPS z=0.04  : RMSE=0.0697  t=2.8s
+[061/100]  seed=420  test_idx=420  repeat=1/3
+  MCG z=0.04  : RMSE=0.0428  t=2.7s
+  DPS z=0.04  : RMSE=0.0391  t=2.7s
+[061/100]  seed=420  test_idx=420  repeat=2/3
+  MCG z=0.04  : RMSE=0.0536  t=2.7s
+  DPS z=0.04  : RMSE=0.0432  t=2.7s
+[061/100]  seed=420  test_idx=420  repeat=3/3
+  MCG z=0.04  : RMSE=0.0357  t=2.8s
+  DPS z=0.04  : RMSE=0.0420  t=2.6s
+[062/100]  seed=427  test_idx=427  repeat=1/3
+  MCG z=0.04  : RMSE=0.0448  t=2.8s
+  DPS z=0.04  : RMSE=0.0263  t=2.7s
+[062/100]  seed=427  test_idx=427  repeat=2/3
+  MCG z=0.04  : RMSE=0.0460  t=2.9s
+  DPS z=0.04  : RMSE=0.0355  t=2.7s
+[062/100]  seed=427  test_idx=427  repeat=3/3
+  MCG z=0.04  : RMSE=0.0561  t=2.7s
+  DPS z=0.04  : RMSE=0.0446  t=2.6s
+[063/100]  seed=434  test_idx=434  repeat=1/3
+  MCG z=0.04  : RMSE=0.0460  t=2.8s
+  DPS z=0.04  : RMSE=0.0553  t=2.6s
+[063/100]  seed=434  test_idx=434  repeat=2/3
+  MCG z=0.04  : RMSE=0.0362  t=2.7s
+  DPS z=0.04  : RMSE=0.0313  t=2.6s
+[063/100]  seed=434  test_idx=434  repeat=3/3
+  MCG z=0.04  : RMSE=0.0268  t=2.7s
+  DPS z=0.04  : RMSE=0.0444  t=2.5s
+[064/100]  seed=441  test_idx=441  repeat=1/3
+  MCG z=0.04  : RMSE=0.1044  t=2.8s
+  DPS z=0.04  : RMSE=0.0699  t=2.6s
+[064/100]  seed=441  test_idx=441  repeat=2/3
+  MCG z=0.04  : RMSE=0.0778  t=2.6s
+  DPS z=0.04  : RMSE=0.0698  t=2.6s
+[064/100]  seed=441  test_idx=441  repeat=3/3
+  MCG z=0.04  : RMSE=0.0592  t=2.6s
+  DPS z=0.04  : RMSE=0.0900  t=2.6s
+[065/100]  seed=448  test_idx=448  repeat=1/3
+  MCG z=0.04  : RMSE=0.0753  t=2.7s
+  DPS z=0.04  : RMSE=0.0712  t=2.6s
+[065/100]  seed=448  test_idx=448  repeat=2/3
+  MCG z=0.04  : RMSE=0.0556  t=2.7s
+  DPS z=0.04  : RMSE=0.0544  t=2.7s
+[065/100]  seed=448  test_idx=448  repeat=3/3
+  MCG z=0.04  : RMSE=0.0522  t=2.7s
+  DPS z=0.04  : RMSE=0.0515  t=2.6s
+[066/100]  seed=455  test_idx=455  repeat=1/3
+  MCG z=0.04  : RMSE=0.0498  t=2.7s
+  DPS z=0.04  : RMSE=0.0632  t=2.6s
+[066/100]  seed=455  test_idx=455  repeat=2/3
+  MCG z=0.04  : RMSE=0.0521  t=2.7s
+  DPS z=0.04  : RMSE=0.0448  t=2.7s
+[066/100]  seed=455  test_idx=455  repeat=3/3
+  MCG z=0.04  : RMSE=0.0359  t=2.7s
+  DPS z=0.04  : RMSE=0.0825  t=2.7s
+[067/100]  seed=462  test_idx=462  repeat=1/3
+  MCG z=0.04  : RMSE=0.0608  t=2.7s
+  DPS z=0.04  : RMSE=0.0767  t=2.7s
+[067/100]  seed=462  test_idx=462  repeat=2/3
+  MCG z=0.04  : RMSE=0.0495  t=2.8s
+  DPS z=0.04  : RMSE=0.0922  t=2.7s
+[067/100]  seed=462  test_idx=462  repeat=3/3
+  MCG z=0.04  : RMSE=0.0453  t=2.7s
+  DPS z=0.04  : RMSE=0.0689  t=2.6s
+[068/100]  seed=469  test_idx=469  repeat=1/3
+  MCG z=0.04  : RMSE=0.1038  t=2.8s
+  DPS z=0.04  : RMSE=0.1051  t=2.7s
+[068/100]  seed=469  test_idx=469  repeat=2/3
+  MCG z=0.04  : RMSE=0.0671  t=2.7s
+  DPS z=0.04  : RMSE=0.0728  t=2.6s
+[068/100]  seed=469  test_idx=469  repeat=3/3
+  MCG z=0.04  : RMSE=0.0860  t=2.6s
+  DPS z=0.04  : RMSE=0.0822  t=2.6s
+[069/100]  seed=476  test_idx=476  repeat=1/3
+  MCG z=0.04  : RMSE=0.0717  t=2.6s
+  DPS z=0.04  : RMSE=0.0499  t=2.7s
+[069/100]  seed=476  test_idx=476  repeat=2/3
+  MCG z=0.04  : RMSE=0.0561  t=2.8s
+  DPS z=0.04  : RMSE=0.0460  t=2.7s
+[069/100]  seed=476  test_idx=476  repeat=3/3
+  MCG z=0.04  : RMSE=0.0575  t=2.7s
+  DPS z=0.04  : RMSE=0.0422  t=2.7s
+[070/100]  seed=483  test_idx=483  repeat=1/3
+  MCG z=0.04  : RMSE=0.1054  t=2.8s
+  DPS z=0.04  : RMSE=0.1361  t=2.6s
+[070/100]  seed=483  test_idx=483  repeat=2/3
+  MCG z=0.04  : RMSE=0.0751  t=2.7s
+  DPS z=0.04  : RMSE=0.0607  t=2.7s
+[070/100]  seed=483  test_idx=483  repeat=3/3
+  MCG z=0.04  : RMSE=0.1265  t=2.7s
+  DPS z=0.04  : RMSE=0.1026  t=2.7s
+[071/100]  seed=490  test_idx=490  repeat=1/3
+  MCG z=0.04  : RMSE=0.0835  t=2.7s
+  DPS z=0.04  : RMSE=0.0630  t=2.7s
+[071/100]  seed=490  test_idx=490  repeat=2/3
+  MCG z=0.04  : RMSE=0.0751  t=2.8s
+  DPS z=0.04  : RMSE=0.0593  t=2.7s
+[071/100]  seed=490  test_idx=490  repeat=3/3
+  MCG z=0.04  : RMSE=0.0936  t=2.7s
+  DPS z=0.04  : RMSE=0.1257  t=2.6s
+[072/100]  seed=497  test_idx=497  repeat=1/3
+  MCG z=0.04  : RMSE=0.0647  t=2.7s
+  DPS z=0.04  : RMSE=0.0831  t=2.6s
+[072/100]  seed=497  test_idx=497  repeat=2/3
+  MCG z=0.04  : RMSE=0.0820  t=2.7s
+  DPS z=0.04  : RMSE=0.0979  t=2.7s
+[072/100]  seed=497  test_idx=497  repeat=3/3
+  MCG z=0.04  : RMSE=0.0688  t=2.6s
+  DPS z=0.04  : RMSE=0.0692  t=2.6s
+[073/100]  seed=504  test_idx=504  repeat=1/3
+  MCG z=0.04  : RMSE=0.0898  t=2.8s
+  DPS z=0.04  : RMSE=0.0472  t=2.6s
+[073/100]  seed=504  test_idx=504  repeat=2/3
+  MCG z=0.04  : RMSE=0.0393  t=2.8s
+  DPS z=0.04  : RMSE=0.0487  t=2.6s
+[073/100]  seed=504  test_idx=504  repeat=3/3
+  MCG z=0.04  : RMSE=0.0847  t=2.8s
+  DPS z=0.04  : RMSE=0.1173  t=2.6s
+[074/100]  seed=511  test_idx=511  repeat=1/3
+  MCG z=0.04  : RMSE=0.0510  t=2.7s
+  DPS z=0.04  : RMSE=0.0724  t=2.6s
+[074/100]  seed=511  test_idx=511  repeat=2/3
+  MCG z=0.04  : RMSE=0.0608  t=2.8s
+  DPS z=0.04  : RMSE=0.0584  t=2.6s
+[074/100]  seed=511  test_idx=511  repeat=3/3
+  MCG z=0.04  : RMSE=0.0892  t=2.7s
+  DPS z=0.04  : RMSE=0.0694  t=2.6s
+[075/100]  seed=518  test_idx=518  repeat=1/3
+  MCG z=0.04  : RMSE=0.0528  t=2.7s
+  DPS z=0.04  : RMSE=0.0375  t=2.6s
+[075/100]  seed=518  test_idx=518  repeat=2/3
+  MCG z=0.04  : RMSE=0.0344  t=2.7s
+  DPS z=0.04  : RMSE=0.0404  t=2.7s
+[075/100]  seed=518  test_idx=518  repeat=3/3
+  MCG z=0.04  : RMSE=0.0562  t=2.7s
+  DPS z=0.04  : RMSE=0.0334  t=2.6s
+[076/100]  seed=525  test_idx=525  repeat=1/3
+  MCG z=0.04  : RMSE=0.0305  t=2.7s
+  DPS z=0.04  : RMSE=0.0499  t=2.6s
+[076/100]  seed=525  test_idx=525  repeat=2/3
+  MCG z=0.04  : RMSE=0.0382  t=2.8s
+  DPS z=0.04  : RMSE=0.0293  t=2.6s
+[076/100]  seed=525  test_idx=525  repeat=3/3
+  MCG z=0.04  : RMSE=0.0491  t=2.7s
+  DPS z=0.04  : RMSE=0.0486  t=2.6s
+[077/100]  seed=532  test_idx=532  repeat=1/3
+  MCG z=0.04  : RMSE=0.0648  t=2.8s
+  DPS z=0.04  : RMSE=0.0504  t=2.8s
+[077/100]  seed=532  test_idx=532  repeat=2/3
+  MCG z=0.04  : RMSE=0.0670  t=2.8s
+  DPS z=0.04  : RMSE=0.0617  t=2.7s
+[077/100]  seed=532  test_idx=532  repeat=3/3
+  MCG z=0.04  : RMSE=0.0706  t=2.8s
+  DPS z=0.04  : RMSE=0.0737  t=2.7s
+[078/100]  seed=539  test_idx=539  repeat=1/3
+  MCG z=0.04  : RMSE=0.0589  t=2.6s
+  DPS z=0.04  : RMSE=0.0432  t=2.6s
+[078/100]  seed=539  test_idx=539  repeat=2/3
+  MCG z=0.04  : RMSE=0.0395  t=2.7s
+  DPS z=0.04  : RMSE=0.0472  t=2.6s
+[078/100]  seed=539  test_idx=539  repeat=3/3
+  MCG z=0.04  : RMSE=0.0420  t=2.7s
+  DPS z=0.04  : RMSE=0.0541  t=2.5s
+[079/100]  seed=546  test_idx=546  repeat=1/3
+  MCG z=0.04  : RMSE=0.0330  t=2.6s
+  DPS z=0.04  : RMSE=0.0550  t=2.4s
+[079/100]  seed=546  test_idx=546  repeat=2/3
+  MCG z=0.04  : RMSE=0.0576  t=2.6s
+  DPS z=0.04  : RMSE=0.0407  t=2.5s
+[079/100]  seed=546  test_idx=546  repeat=3/3
+  MCG z=0.04  : RMSE=0.0552  t=2.5s
+  DPS z=0.04  : RMSE=0.0304  t=2.6s
+[080/100]  seed=553  test_idx=553  repeat=1/3
+  MCG z=0.04  : RMSE=0.0447  t=2.7s
+  DPS z=0.04  : RMSE=0.0806  t=2.5s
+[080/100]  seed=553  test_idx=553  repeat=2/3
+  MCG z=0.04  : RMSE=0.0751  t=2.6s
+  DPS z=0.04  : RMSE=0.0668  t=2.7s
+[080/100]  seed=553  test_idx=553  repeat=3/3
+  MCG z=0.04  : RMSE=0.0826  t=2.7s
+  DPS z=0.04  : RMSE=0.1308  t=2.6s
+[081/100]  seed=560  test_idx=560  repeat=1/3
+  MCG z=0.04  : RMSE=0.0625  t=2.7s
+  DPS z=0.04  : RMSE=0.0443  t=2.6s
+[081/100]  seed=560  test_idx=560  repeat=2/3
+  MCG z=0.04  : RMSE=0.0588  t=2.7s
+  DPS z=0.04  : RMSE=0.0864  t=2.7s
+[081/100]  seed=560  test_idx=560  repeat=3/3
+  MCG z=0.04  : RMSE=0.0571  t=2.7s
+  DPS z=0.04  : RMSE=0.0515  t=2.6s
+[082/100]  seed=567  test_idx=567  repeat=1/3
+  MCG z=0.04  : RMSE=0.0886  t=2.8s
+  DPS z=0.04  : RMSE=0.0699  t=2.7s
+[082/100]  seed=567  test_idx=567  repeat=2/3
+  MCG z=0.04  : RMSE=0.0613  t=2.7s
+  DPS z=0.04  : RMSE=0.0578  t=2.6s
+[082/100]  seed=567  test_idx=567  repeat=3/3
+  MCG z=0.04  : RMSE=0.0584  t=2.7s
+  DPS z=0.04  : RMSE=0.0930  t=2.7s
+[083/100]  seed=574  test_idx=574  repeat=1/3
+  MCG z=0.04  : RMSE=0.0484  t=2.7s
+  DPS z=0.04  : RMSE=0.0433  t=2.6s
+[083/100]  seed=574  test_idx=574  repeat=2/3
+  MCG z=0.04  : RMSE=0.0438  t=2.6s
+  DPS z=0.04  : RMSE=0.0459  t=2.6s
+[083/100]  seed=574  test_idx=574  repeat=3/3
+  MCG z=0.04  : RMSE=0.0693  t=2.7s
+  DPS z=0.04  : RMSE=0.0437  t=2.6s
+[084/100]  seed=581  test_idx=581  repeat=1/3
+  MCG z=0.04  : RMSE=0.1351  t=2.7s
+  DPS z=0.04  : RMSE=0.1068  t=2.6s
+[084/100]  seed=581  test_idx=581  repeat=2/3
+  MCG z=0.04  : RMSE=0.1160  t=2.6s
+  DPS z=0.04  : RMSE=0.1349  t=2.6s
+[084/100]  seed=581  test_idx=581  repeat=3/3
+  MCG z=0.04  : RMSE=0.1251  t=2.7s
+  DPS z=0.04  : RMSE=0.2787  t=2.7s
+[085/100]  seed=588  test_idx=588  repeat=1/3
+  MCG z=0.04  : RMSE=0.0497  t=2.6s
+  DPS z=0.04  : RMSE=0.0632  t=2.6s
+[085/100]  seed=588  test_idx=588  repeat=2/3
+  MCG z=0.04  : RMSE=0.0587  t=2.8s
+  DPS z=0.04  : RMSE=0.0541  t=2.6s
+[085/100]  seed=588  test_idx=588  repeat=3/3
+  MCG z=0.04  : RMSE=0.0664  t=2.7s
+  DPS z=0.04  : RMSE=0.0792  t=2.6s
+[086/100]  seed=595  test_idx=595  repeat=1/3
+  MCG z=0.04  : RMSE=0.0869  t=2.6s
+  DPS z=0.04  : RMSE=0.1054  t=2.6s
+[086/100]  seed=595  test_idx=595  repeat=2/3
+  MCG z=0.04  : RMSE=0.0897  t=2.6s
+  DPS z=0.04  : RMSE=0.0548  t=2.9s
+[086/100]  seed=595  test_idx=595  repeat=3/3
+  MCG z=0.04  : RMSE=0.0383  t=2.8s
+  DPS z=0.04  : RMSE=0.0807  t=2.6s
+[087/100]  seed=602  test_idx=602  repeat=1/3
+  MCG z=0.04  : RMSE=0.1161  t=2.7s
+  DPS z=0.04  : RMSE=0.0994  t=2.6s
+[087/100]  seed=602  test_idx=602  repeat=2/3
+  MCG z=0.04  : RMSE=0.0769  t=2.6s
+  DPS z=0.04  : RMSE=0.0896  t=2.7s
+[087/100]  seed=602  test_idx=602  repeat=3/3
+  MCG z=0.04  : RMSE=0.0867  t=2.7s
+  DPS z=0.04  : RMSE=0.0886  t=2.7s
+[088/100]  seed=609  test_idx=609  repeat=1/3
+  MCG z=0.04  : RMSE=0.0857  t=2.7s
+  DPS z=0.04  : RMSE=0.0929  t=2.6s
+[088/100]  seed=609  test_idx=609  repeat=2/3
+  MCG z=0.04  : RMSE=0.0604  t=2.6s
+  DPS z=0.04  : RMSE=0.0386  t=2.7s
+[088/100]  seed=609  test_idx=609  repeat=3/3
+  MCG z=0.04  : RMSE=0.1099  t=2.7s
+  DPS z=0.04  : RMSE=0.0503  t=2.7s
+[089/100]  seed=616  test_idx=616  repeat=1/3
+  MCG z=0.04  : RMSE=0.0472  t=2.7s
+  DPS z=0.04  : RMSE=0.0719  t=2.6s
+[089/100]  seed=616  test_idx=616  repeat=2/3
+  MCG z=0.04  : RMSE=0.0638  t=2.7s
+  DPS z=0.04  : RMSE=0.0392  t=2.7s
+[089/100]  seed=616  test_idx=616  repeat=3/3
+  MCG z=0.04  : RMSE=0.0597  t=2.7s
+  DPS z=0.04  : RMSE=0.0641  t=2.7s
+[090/100]  seed=623  test_idx=623  repeat=1/3
+  MCG z=0.04  : RMSE=0.0894  t=2.7s
+  DPS z=0.04  : RMSE=0.0612  t=2.6s
+[090/100]  seed=623  test_idx=623  repeat=2/3
+  MCG z=0.04  : RMSE=0.0846  t=2.7s
+  DPS z=0.04  : RMSE=0.0935  t=2.7s
+[090/100]  seed=623  test_idx=623  repeat=3/3
+  MCG z=0.04  : RMSE=0.0973  t=2.8s
+  DPS z=0.04  : RMSE=0.0854  t=2.7s
+[091/100]  seed=630  test_idx=630  repeat=1/3
+  MCG z=0.04  : RMSE=0.0577  t=2.7s
+  DPS z=0.04  : RMSE=0.0536  t=2.6s
+[091/100]  seed=630  test_idx=630  repeat=2/3
+  MCG z=0.04  : RMSE=0.0628  t=2.7s
+  DPS z=0.04  : RMSE=0.0579  t=2.6s
+[091/100]  seed=630  test_idx=630  repeat=3/3
+  MCG z=0.04  : RMSE=0.0627  t=2.7s
+  DPS z=0.04  : RMSE=0.0836  t=2.6s
+[092/100]  seed=637  test_idx=637  repeat=1/3
+  MCG z=0.04  : RMSE=0.1381  t=2.6s
+  DPS z=0.04  : RMSE=0.0749  t=2.6s
+[092/100]  seed=637  test_idx=637  repeat=2/3
+  MCG z=0.04  : RMSE=0.1225  t=2.3s
+  DPS z=0.04  : RMSE=0.1072  t=2.6s
+[092/100]  seed=637  test_idx=637  repeat=3/3
+  MCG z=0.04  : RMSE=0.1557  t=2.7s
+  DPS z=0.04  : RMSE=0.0996  t=2.6s
+[093/100]  seed=644  test_idx=644  repeat=1/3
+  MCG z=0.04  : RMSE=0.0917  t=2.7s
+  DPS z=0.04  : RMSE=0.0906  t=2.6s
+[093/100]  seed=644  test_idx=644  repeat=2/3
+  MCG z=0.04  : RMSE=0.0841  t=2.6s
+  DPS z=0.04  : RMSE=0.0935  t=2.7s
+[093/100]  seed=644  test_idx=644  repeat=3/3
+  MCG z=0.04  : RMSE=0.0865  t=2.7s
+  DPS z=0.04  : RMSE=0.0664  t=2.7s
+[094/100]  seed=651  test_idx=651  repeat=1/3
+  MCG z=0.04  : RMSE=0.0750  t=2.7s
+  DPS z=0.04  : RMSE=0.0977  t=2.6s
+[094/100]  seed=651  test_idx=651  repeat=2/3
+  MCG z=0.04  : RMSE=0.0416  t=2.7s
+  DPS z=0.04  : RMSE=0.0740  t=2.6s
+[094/100]  seed=651  test_idx=651  repeat=3/3
+  MCG z=0.04  : RMSE=0.1224  t=2.7s
+  DPS z=0.04  : RMSE=0.1319  t=2.6s
+[095/100]  seed=658  test_idx=658  repeat=1/3
+  MCG z=0.04  : RMSE=0.0584  t=2.7s
+  DPS z=0.04  : RMSE=0.0645  t=2.6s
+[095/100]  seed=658  test_idx=658  repeat=2/3
+  MCG z=0.04  : RMSE=0.0762  t=2.5s
+  DPS z=0.04  : RMSE=0.0518  t=2.3s
+[095/100]  seed=658  test_idx=658  repeat=3/3
+  MCG z=0.04  : RMSE=0.0839  t=2.7s
+  DPS z=0.04  : RMSE=0.0562  t=2.7s
+[096/100]  seed=665  test_idx=665  repeat=1/3
+  MCG z=0.04  : RMSE=0.0919  t=2.7s
+  DPS z=0.04  : RMSE=0.0752  t=2.7s
+[096/100]  seed=665  test_idx=665  repeat=2/3
+  MCG z=0.04  : RMSE=0.0798  t=2.7s
+  DPS z=0.04  : RMSE=0.1422  t=2.7s
+[096/100]  seed=665  test_idx=665  repeat=3/3
+  MCG z=0.04  : RMSE=0.0508  t=2.8s
+  DPS z=0.04  : RMSE=0.0871  t=2.7s
+[097/100]  seed=672  test_idx=672  repeat=1/3
+  MCG z=0.04  : RMSE=0.0408  t=2.7s
+  DPS z=0.04  : RMSE=0.0677  t=2.7s
+[097/100]  seed=672  test_idx=672  repeat=2/3
+  MCG z=0.04  : RMSE=0.0436  t=2.4s
+  DPS z=0.04  : RMSE=0.0533  t=2.6s
+[097/100]  seed=672  test_idx=672  repeat=3/3
+  MCG z=0.04  : RMSE=0.0327  t=2.7s
+  DPS z=0.04  : RMSE=0.0370  t=2.6s
+[098/100]  seed=679  test_idx=679  repeat=1/3
+  MCG z=0.04  : RMSE=0.0638  t=2.8s
+  DPS z=0.04  : RMSE=0.0424  t=2.6s
+[098/100]  seed=679  test_idx=679  repeat=2/3
+  MCG z=0.04  : RMSE=0.0519  t=2.7s
+  DPS z=0.04  : RMSE=0.0491  t=2.6s
+[098/100]  seed=679  test_idx=679  repeat=3/3
+  MCG z=0.04  : RMSE=0.0549  t=2.7s
+  DPS z=0.04  : RMSE=0.0499  t=2.6s
+[099/100]  seed=686  test_idx=686  repeat=1/3
+  MCG z=0.04  : RMSE=0.0702  t=2.7s
+  DPS z=0.04  : RMSE=0.0797  t=2.7s
+[099/100]  seed=686  test_idx=686  repeat=2/3
+  MCG z=0.04  : RMSE=0.0961  t=2.6s
+  DPS z=0.04  : RMSE=0.1082  t=2.7s
+[099/100]  seed=686  test_idx=686  repeat=3/3
+  MCG z=0.04  : RMSE=0.0937  t=2.7s
+  DPS z=0.04  : RMSE=0.1061  t=2.7s
+[100/100]  seed=693  test_idx=693  repeat=1/3
+  MCG z=0.04  : RMSE=0.1036  t=2.7s
+  DPS z=0.04  : RMSE=0.0561  t=2.6s
+[100/100]  seed=693  test_idx=693  repeat=2/3
+  MCG z=0.04  : RMSE=0.0630  t=2.7s
+  DPS z=0.04  : RMSE=0.0504  t=2.7s
+[100/100]  seed=693  test_idx=693  repeat=3/3
+  MCG z=0.04  : RMSE=0.0485  t=2.7s
+  DPS z=0.04  : RMSE=0.0633  t=2.6s
+
+CSV saved     : /root/Repaint_vs_DPS/results/mcg_dps_100seeds_3runs/results.csv
+Summary saved : /root/Repaint_vs_DPS/results/mcg_dps_100seeds_3runs/summary.txt
+Bar chart saved: /root/Repaint_vs_DPS/results/mcg_dps_100seeds_3runs/bar_chart.png

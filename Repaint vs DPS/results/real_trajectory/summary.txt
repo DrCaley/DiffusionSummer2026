@@ -1,0 +1,10 @@
+Real trajectory reconstruction — MCG / DPS / DDIM+DPS e1, z=0.04
+Checkpoint : checkpoints_linear/best_model_linear.pt
+T=1000  stride=10
+Path cells : 68
+
+Method                       RMSE    Time(s)
+---------------------------------------------
+MCG z=0.04                 0.0549       3.11
+DPS z=0.04                 0.0588       2.53
+DDIM+DPS e1 z=0.04         0.0483       1.97

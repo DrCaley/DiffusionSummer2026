@@ -109,17 +109,24 @@ class DDPM:
         model:     torch.nn.Module,
         x0:        torch.Tensor,
         land_mask: torch.Tensor,
+        cond:      torch.Tensor | None = None,
     ) -> torch.Tensor:
         """
         Combined loss: epsilon-MSE + curl/div structural term (ocean pixels only).
 
         total = F.mse_loss(pred_noise, noise)
               + curl_div_weight * curl_div_loss(x0_hat, x0)
+
+        cond: optional (B, C_cond, H, W) conditioning tensor (e.g. sparse
+              observation + path mask, Palette-style) concatenated onto xt
+              before the model call. None reproduces the original
+              unconditional behavior exactly.
         """
         B = x0.shape[0]
         t = torch.randint(0, self.T, (B,), device=self.device)
         xt, noise = self.q_sample(x0, t)
-        pred_noise = model(xt, t)
+        model_in = xt if cond is None else torch.cat([xt, cond], dim=1)
+        pred_noise = model(model_in, t)
 
         # Ocean mask broadcast to (1, 1, H, W)
         ocean = (~land_mask).float()[None, None]
@@ -149,6 +156,7 @@ class DDPM:
         xt:         torch.Tensor,
         t_int:      int,
         t_prev_int: int | None = None,
+        cond:       torch.Tensor | None = None,
     ) -> torch.Tensor:
         if t_prev_int is None:
             t_prev_int = max(t_int - 1, 0)
@@ -156,7 +164,8 @@ class DDPM:
         B = xt.shape[0]
         t = torch.full((B,), t_int, device=self.device, dtype=torch.long)
 
-        pred_noise = model(xt, t)
+        model_in = xt if cond is None else torch.cat([xt, cond], dim=1)
+        pred_noise = model(model_in, t)
 
         ab      = self.alpha_bar[t_int]
         ab_prev = self.alpha_bar[t_prev_int] if t_prev_int > 0 else torch.tensor(1.0, device=self.device)

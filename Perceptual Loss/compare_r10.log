@@ -1,0 +1,71 @@
+Device: cuda
+Linear-Baseline  : schedule=linear  noise_std=0.11619
+Linear-Perceptual: schedule=linear  noise_std=0.11619
+Seeds (20): [0, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 91, 98, 105, 112, 119, 126, 133]
+
+[01/20] seed=0  sample=0  path_cells=122
+  Linear-Baseline   : rmse=0.0744  mag_err=0.0291  angle_err= 37.66°  t=6.9s
+  Linear-Perceptual : rmse=0.1602  mag_err=0.1053  angle_err= 29.87°  t=6.5s
+[02/20] seed=7  sample=7  path_cells=131
+  Linear-Baseline   : rmse=0.0498  mag_err=0.0291  angle_err= 10.91°  t=6.3s
+  Linear-Perceptual : rmse=0.0745  mag_err=0.0320  angle_err= 18.10°  t=6.3s
+[03/20] seed=14  sample=14  path_cells=110
+  Linear-Baseline   : rmse=0.2516  mag_err=0.1677  angle_err= 69.79°  t=6.3s
+  Linear-Perceptual : rmse=0.1804  mag_err=0.1376  angle_err= 32.98°  t=6.3s
+[04/20] seed=21  sample=21  path_cells=135
+  Linear-Baseline   : rmse=0.0713  mag_err=0.0385  angle_err= 30.29°  t=6.3s
+  Linear-Perceptual : rmse=0.1281  mag_err=0.0962  angle_err= 23.35°  t=6.3s
+[05/20] seed=28  sample=28  path_cells=147
+  Linear-Baseline   : rmse=0.1350  mag_err=0.0772  angle_err= 33.54°  t=6.3s
+  Linear-Perceptual : rmse=0.1037  mag_err=0.0690  angle_err= 28.80°  t=6.3s
+[06/20] seed=35  sample=35  path_cells=140
+  Linear-Baseline   : rmse=0.2338  mag_err=0.1823  angle_err= 31.76°  t=6.5s
+  Linear-Perceptual : rmse=0.0662  mag_err=0.0335  angle_err= 49.07°  t=6.4s
+[07/20] seed=42  sample=42  path_cells=140
+  Linear-Baseline   : rmse=0.1723  mag_err=0.1033  angle_err= 41.04°  t=6.4s
+  Linear-Perceptual : rmse=0.0794  mag_err=0.0359  angle_err= 25.99°  t=6.4s
+[08/20] seed=49  sample=49  path_cells=132
+  Linear-Baseline   : rmse=0.1892  mag_err=0.1219  angle_err= 61.54°  t=6.4s
+  Linear-Perceptual : rmse=0.0603  mag_err=0.0248  angle_err= 56.87°  t=6.4s
+[09/20] seed=56  sample=56  path_cells=145
+  Linear-Baseline   : rmse=0.1147  mag_err=0.0675  angle_err= 33.73°  t=6.4s
+  Linear-Perceptual : rmse=0.0699  mag_err=0.0490  angle_err= 13.49°  t=6.4s
+[10/20] seed=63  sample=63  path_cells=139
+  Linear-Baseline   : rmse=0.0866  mag_err=0.0535  angle_err= 33.36°  t=6.4s
+  Linear-Perceptual : rmse=0.1152  mag_err=0.0369  angle_err= 82.76°  t=6.4s
+[11/20] seed=70  sample=70  path_cells=138
+  Linear-Baseline   : rmse=0.0749  mag_err=0.0527  angle_err=  9.48°  t=6.4s
+  Linear-Perceptual : rmse=0.0843  mag_err=0.0597  angle_err=  8.23°  t=6.3s
+[12/20] seed=77  sample=77  path_cells=125
+  Linear-Baseline   : rmse=0.0628  mag_err=0.0297  angle_err= 19.88°  t=6.4s
+  Linear-Perceptual : rmse=0.1737  mag_err=0.1292  angle_err= 26.56°  t=6.4s
+[13/20] seed=84  sample=84  path_cells=133
+  Linear-Baseline   : rmse=0.0880  mag_err=0.0311  angle_err= 27.21°  t=6.4s
+  Linear-Perceptual : rmse=0.0444  mag_err=0.0231  angle_err= 18.41°  t=6.4s
+[14/20] seed=91  sample=91  path_cells=137
+  Linear-Baseline   : rmse=0.1479  mag_err=0.0686  angle_err= 47.87°  t=6.5s
+  Linear-Perceptual : rmse=0.1005  mag_err=0.0428  angle_err= 39.09°  t=6.4s
+[15/20] seed=98  sample=98  path_cells=129
+  Linear-Baseline   : rmse=0.0927  mag_err=0.0523  angle_err= 19.32°  t=6.5s
+  Linear-Perceptual : rmse=0.1100  mag_err=0.0703  angle_err= 18.95°  t=6.4s
+[16/20] seed=105  sample=105  path_cells=144
+  Linear-Baseline   : rmse=0.1484  mag_err=0.0822  angle_err= 79.39°  t=6.5s
+  Linear-Perceptual : rmse=0.1456  mag_err=0.0912  angle_err= 74.66°  t=6.4s
+[17/20] seed=112  sample=112  path_cells=145
+  Linear-Baseline   : rmse=0.0959  mag_err=0.0672  angle_err= 13.22°  t=6.4s
+  Linear-Perceptual : rmse=0.1372  mag_err=0.0812  angle_err= 21.86°  t=6.6s
+[18/20] seed=119  sample=119  path_cells=134
+  Linear-Baseline   : rmse=0.1338  mag_err=0.0868  angle_err= 58.62°  t=6.4s
+  Linear-Perceptual : rmse=0.1212  mag_err=0.0787  angle_err= 60.51°  t=6.4s
+[19/20] seed=126  sample=126  path_cells=133
+  Linear-Baseline   : rmse=0.1728  mag_err=0.1172  angle_err= 69.12°  t=6.6s
+  Linear-Perceptual : rmse=0.3075  mag_err=0.2199  angle_err= 80.05°  t=6.4s
+[20/20] seed=133  sample=133  path_cells=139
+  Linear-Baseline   : rmse=0.0949  mag_err=0.0377  angle_err= 34.38°  t=6.5s
+  Linear-Perceptual : rmse=0.1110  mag_err=0.0431  angle_err= 40.03°  t=6.4s
+
+CSV saved     : /workspace/DiffusionSummer2026/Perceptual Loss/outputs/perceptual_vs_baseline_repaint_r10_s10_20seeds/results.csv
+Summary saved : /workspace/DiffusionSummer2026/Perceptual Loss/outputs/perceptual_vs_baseline_repaint_r10_s10_20seeds/summary.txt
+Bar chart saved: /workspace/DiffusionSummer2026/Perceptual Loss/outputs/perceptual_vs_baseline_repaint_r10_s10_20seeds/bar_chart.png
+
+Done.

@@ -73,9 +73,18 @@ class Repaint(nn.Module):
     _PAD  = (2, 2, 1, 1)   # → 44+4=48 wide, 94+2=96 tall
     _UPAD = (2, 2, 1, 1)   # same amounts to strip when unpadding
 
-    def __init__(self, in_ch: int = 2, base_ch: int = 64, time_dim: int = 256):
+    def __init__(self, in_ch: int = 2, base_ch: int = 64, time_dim: int = 256,
+                 out_ch: int | None = None):
+        """
+        in_ch:  network input channels (2 for plain xt; > 2 when extra
+                conditioning channels — e.g. observation + mask, Palette-style
+                — are concatenated onto xt before the forward call).
+        out_ch: denoising target channels. Defaults to in_ch (old behavior,
+                every existing unconditional checkpoint/script is unaffected).
+        """
         super().__init__()
         self.time_dim = time_dim
+        out_ch = in_ch if out_ch is None else out_ch
         c = base_ch
 
         self.time_mlp = nn.Sequential(
@@ -99,7 +108,7 @@ class Repaint(nn.Module):
         self.dec1 = ResBlock(c*2+c*2, c,   time_dim)   # 48×24
         self.dec0 = ResBlock(c  +c,   c,   time_dim)   # 96×48
 
-        self.out_conv = nn.Conv2d(c, in_ch, 1)
+        self.out_conv = nn.Conv2d(c, out_ch, 1)
 
         self.down = nn.MaxPool2d(2)
         self.up   = nn.Upsample(scale_factor=2, mode="bilinear", align_corners=False)

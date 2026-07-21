@@ -1,0 +1,7 @@
+Palette / FlowMatch+MCG / Consistency+DDNM  —  200 samples
+
+Method                Mean RMSE   Std RMSE      Min      Max  Mean Time(s)
+---------------------------------------------------------------------------
+Palette                  0.0814     0.0383   0.0325   0.2444          0.72
+FlowMatch+MCG            0.0646     0.0263   0.0191   0.2245          1.78
+Consistency+DDNM         0.1194     0.0566   0.0307   0.3231          0.13
