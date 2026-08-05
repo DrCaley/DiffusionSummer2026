@@ -1,0 +1,10 @@
+Combined table: uncertainty calibration (r) + RMSE (ensemble mean vs truth, physical m/s units)
+50 seeds (0..343), exactly 90 shared pixels, n=10 ensemble
+UnconstrainedStream: 100 inference steps (compute-matched rerun; was 20)
+
+Method                    r_dir    r_mag    r_vec  Mean RMSE  RMSE std
+----------------------------------------------------------------------
+MCG-linear               +0.643   +0.717   +0.812     0.0456    0.0207
+DPS-linear               +0.632   +0.719   +0.795     0.0458    0.0198
+UnconstrainedStream      +0.401   +0.528   +0.630     0.0687    0.0177
+StreamDDPM (full)        +0.415   +0.466   +0.404     0.0797    0.0291

@@ -1,0 +1,71 @@
+Uncertainty calibration -- MCG-linear vs DPS-linear vs StreamDDPM (full pipeline)
+FIXED coverage: exactly 90 pixels every seed (all 3 methods share the SAME path, since data.pickle/data_chrono_raw.pickle land masks are identical)
+50 seeds (0..343), n=10
+Total wall time: 61.4 min
+
+MCG-linear
+  r_dir: mean=+0.643 std=0.174
+  r_mag: mean=+0.717 std=0.187
+  r_vec: mean=+0.812 std=0.137
+
+DPS-linear
+  r_dir: mean=+0.632 std=0.203
+  r_mag: mean=+0.719 std=0.183
+  r_vec: mean=+0.795 std=0.147
+
+StreamDDPM (full pipeline)
+  r_dir: mean=+0.415 std=0.185
+  r_mag: mean=+0.466 std=0.149
+  r_vec: mean=+0.404 std=0.195
+
+Per-seed breakdown:
+  seed   0 (px=90): MCG(r_dir=+0.921 r_mag=+0.938 r_vec=+0.964)  DPS(r_dir=+0.882 r_mag=+0.895 r_vec=+0.924)  B(r_dir=+0.472 r_mag=+0.772 r_vec=+0.729)
+  seed   7 (px=90): MCG(r_dir=+0.828 r_mag=+0.581 r_vec=+0.693)  DPS(r_dir=+0.898 r_mag=+0.683 r_vec=+0.728)  B(r_dir=+0.465 r_mag=+0.579 r_vec=+0.615)
+  seed  14 (px=90): MCG(r_dir=+0.680 r_mag=+0.807 r_vec=+0.877)  DPS(r_dir=+0.456 r_mag=+0.696 r_vec=+0.800)  B(r_dir=+0.366 r_mag=+0.368 r_vec=+0.265)
+  seed  21 (px=90): MCG(r_dir=+0.287 r_mag=+0.941 r_vec=+0.941)  DPS(r_dir=+0.515 r_mag=+0.961 r_vec=+0.974)  B(r_dir=+0.238 r_mag=+0.619 r_vec=+0.564)
+  seed  28 (px=90): MCG(r_dir=+0.865 r_mag=+0.832 r_vec=+0.954)  DPS(r_dir=+0.857 r_mag=+0.799 r_vec=+0.892)  B(r_dir=+0.366 r_mag=+0.516 r_vec=+0.554)
+  seed  35 (px=90): MCG(r_dir=+0.116 r_mag=+0.925 r_vec=+0.937)  DPS(r_dir=+0.299 r_mag=+0.867 r_vec=+0.901)  B(r_dir=+0.137 r_mag=+0.482 r_vec=+0.190)
+  seed  42 (px=90): MCG(r_dir=+0.484 r_mag=+0.866 r_vec=+0.891)  DPS(r_dir=+0.337 r_mag=+0.800 r_vec=+0.849)  B(r_dir=+0.285 r_mag=+0.377 r_vec=+0.321)
+  seed  49 (px=90): MCG(r_dir=+0.742 r_mag=+0.935 r_vec=+0.974)  DPS(r_dir=+0.658 r_mag=+0.897 r_vec=+0.953)  B(r_dir=+0.425 r_mag=+0.578 r_vec=+0.378)
+  seed  56 (px=90): MCG(r_dir=+0.465 r_mag=+0.591 r_vec=+0.674)  DPS(r_dir=+0.534 r_mag=+0.749 r_vec=+0.790)  B(r_dir=+0.418 r_mag=+0.351 r_vec=+0.395)
+  seed  63 (px=90): MCG(r_dir=+0.802 r_mag=+0.212 r_vec=+0.594)  DPS(r_dir=+0.803 r_mag=+0.460 r_vec=+0.644)  B(r_dir=+0.572 r_mag=+0.432 r_vec=+0.385)
+  seed  70 (px=90): MCG(r_dir=+0.865 r_mag=+0.811 r_vec=+0.784)  DPS(r_dir=+0.777 r_mag=+0.716 r_vec=+0.836)  B(r_dir=+0.359 r_mag=+0.419 r_vec=+0.549)
+  seed  77 (px=90): MCG(r_dir=+0.548 r_mag=+0.850 r_vec=+0.887)  DPS(r_dir=+0.682 r_mag=+0.928 r_vec=+0.911)  B(r_dir=+0.394 r_mag=+0.479 r_vec=+0.258)
+  seed  84 (px=90): MCG(r_dir=+0.656 r_mag=+0.740 r_vec=+0.809)  DPS(r_dir=+0.913 r_mag=+0.814 r_vec=+0.876)  B(r_dir=+0.287 r_mag=+0.496 r_vec=+0.593)
+  seed  91 (px=90): MCG(r_dir=+0.592 r_mag=+0.748 r_vec=+0.827)  DPS(r_dir=+0.715 r_mag=+0.797 r_vec=+0.856)  B(r_dir=+0.656 r_mag=+0.476 r_vec=+0.414)
+  seed  98 (px=90): MCG(r_dir=+0.826 r_mag=+0.795 r_vec=+0.877)  DPS(r_dir=+0.788 r_mag=+0.797 r_vec=+0.801)  B(r_dir=+0.003 r_mag=+0.622 r_vec=+0.701)
+  seed 105 (px=90): MCG(r_dir=+0.436 r_mag=+0.591 r_vec=+0.746)  DPS(r_dir=+0.599 r_mag=+0.568 r_vec=+0.637)  B(r_dir=+0.299 r_mag=+0.434 r_vec=+0.220)
+  seed 112 (px=90): MCG(r_dir=+0.765 r_mag=+0.643 r_vec=+0.704)  DPS(r_dir=+0.712 r_mag=+0.274 r_vec=+0.509)  B(r_dir=+0.449 r_mag=+0.497 r_vec=+0.180)
+  seed 119 (px=90): MCG(r_dir=+0.616 r_mag=+0.153 r_vec=+0.347)  DPS(r_dir=+0.391 r_mag=+0.145 r_vec=+0.322)  B(r_dir=+0.408 r_mag=+0.191 r_vec=+0.150)
+  seed 126 (px=90): MCG(r_dir=+0.543 r_mag=+0.824 r_vec=+0.862)  DPS(r_dir=+0.627 r_mag=+0.747 r_vec=+0.847)  B(r_dir=+0.332 r_mag=+0.270 r_vec=+0.064)
+  seed 133 (px=90): MCG(r_dir=+0.779 r_mag=+0.802 r_vec=+0.857)  DPS(r_dir=+0.685 r_mag=+0.795 r_vec=+0.864)  B(r_dir=+0.101 r_mag=+0.497 r_vec=+0.515)
+  seed 140 (px=90): MCG(r_dir=+0.651 r_mag=+0.665 r_vec=+0.878)  DPS(r_dir=+0.805 r_mag=+0.735 r_vec=+0.812)  B(r_dir=-0.069 r_mag=+0.396 r_vec=+0.482)
+  seed 147 (px=90): MCG(r_dir=+0.739 r_mag=+0.698 r_vec=+0.912)  DPS(r_dir=+0.683 r_mag=+0.730 r_vec=+0.889)  B(r_dir=+0.323 r_mag=+0.514 r_vec=+0.622)
+  seed 154 (px=90): MCG(r_dir=+0.689 r_mag=+0.617 r_vec=+0.546)  DPS(r_dir=+0.638 r_mag=+0.639 r_vec=+0.477)  B(r_dir=+0.204 r_mag=+0.332 r_vec=+0.075)
+  seed 161 (px=90): MCG(r_dir=+0.617 r_mag=+0.420 r_vec=+0.800)  DPS(r_dir=+0.584 r_mag=+0.717 r_vec=+0.840)  B(r_dir=+0.321 r_mag=+0.806 r_vec=+0.643)
+  seed 168 (px=90): MCG(r_dir=+0.807 r_mag=+0.648 r_vec=+0.795)  DPS(r_dir=+0.840 r_mag=+0.567 r_vec=+0.726)  B(r_dir=+0.479 r_mag=+0.235 r_vec=+0.102)
+  seed 175 (px=90): MCG(r_dir=+0.844 r_mag=+0.910 r_vec=+0.943)  DPS(r_dir=+0.870 r_mag=+0.876 r_vec=+0.932)  B(r_dir=+0.613 r_mag=+0.630 r_vec=+0.608)
+  seed 182 (px=90): MCG(r_dir=+0.663 r_mag=+0.714 r_vec=+0.861)  DPS(r_dir=+0.865 r_mag=+0.684 r_vec=+0.901)  B(r_dir=+0.778 r_mag=+0.284 r_vec=+0.721)
+  seed 189 (px=90): MCG(r_dir=+0.699 r_mag=+0.605 r_vec=+0.714)  DPS(r_dir=+0.733 r_mag=+0.535 r_vec=+0.714)  B(r_dir=+0.667 r_mag=+0.264 r_vec=+0.154)
+  seed 196 (px=90): MCG(r_dir=+0.649 r_mag=+0.904 r_vec=+0.900)  DPS(r_dir=+0.516 r_mag=+0.759 r_vec=+0.730)  B(r_dir=+0.581 r_mag=+0.437 r_vec=+0.303)
+  seed 203 (px=90): MCG(r_dir=+0.733 r_mag=+0.610 r_vec=+0.742)  DPS(r_dir=+0.649 r_mag=+0.692 r_vec=+0.782)  B(r_dir=+0.295 r_mag=+0.340 r_vec=+0.317)
+  seed 210 (px=90): MCG(r_dir=+0.502 r_mag=+0.897 r_vec=+0.885)  DPS(r_dir=+0.528 r_mag=+0.893 r_vec=+0.873)  B(r_dir=+0.558 r_mag=+0.406 r_vec=-0.007)
+  seed 217 (px=90): MCG(r_dir=+0.379 r_mag=+0.612 r_vec=+0.896)  DPS(r_dir=+0.205 r_mag=+0.615 r_vec=+0.858)  B(r_dir=+0.395 r_mag=+0.491 r_vec=+0.498)
+  seed 224 (px=90): MCG(r_dir=+0.666 r_mag=+0.721 r_vec=+0.776)  DPS(r_dir=+0.713 r_mag=+0.730 r_vec=+0.714)  B(r_dir=+0.384 r_mag=+0.444 r_vec=+0.487)
+  seed 231 (px=90): MCG(r_dir=+0.662 r_mag=+0.882 r_vec=+0.917)  DPS(r_dir=+0.613 r_mag=+0.930 r_vec=+0.937)  B(r_dir=+0.310 r_mag=+0.459 r_vec=+0.409)
+  seed 238 (px=90): MCG(r_dir=+0.936 r_mag=+0.874 r_vec=+0.869)  DPS(r_dir=+0.941 r_mag=+0.830 r_vec=+0.859)  B(r_dir=+0.631 r_mag=+0.221 r_vec=+0.196)
+  seed 245 (px=90): MCG(r_dir=+0.907 r_mag=+0.873 r_vec=+0.925)  DPS(r_dir=+0.798 r_mag=+0.745 r_vec=+0.931)  B(r_dir=+0.351 r_mag=+0.714 r_vec=+0.670)
+  seed 252 (px=90): MCG(r_dir=+0.398 r_mag=+0.723 r_vec=+0.890)  DPS(r_dir=-0.005 r_mag=+0.739 r_vec=+0.897)  B(r_dir=+0.430 r_mag=+0.757 r_vec=+0.588)
+  seed 259 (px=90): MCG(r_dir=+0.504 r_mag=+0.650 r_vec=+0.774)  DPS(r_dir=+0.654 r_mag=+0.584 r_vec=+0.720)  B(r_dir=+0.193 r_mag=+0.543 r_vec=+0.374)
+  seed 266 (px=90): MCG(r_dir=+0.771 r_mag=+0.564 r_vec=+0.608)  DPS(r_dir=+0.739 r_mag=+0.824 r_vec=+0.819)  B(r_dir=+0.659 r_mag=+0.342 r_vec=+0.085)
+  seed 273 (px=90): MCG(r_dir=+0.776 r_mag=+0.910 r_vec=+0.931)  DPS(r_dir=+0.673 r_mag=+0.813 r_vec=+0.903)  B(r_dir=+0.569 r_mag=+0.619 r_vec=+0.340)
+  seed 280 (px=90): MCG(r_dir=+0.474 r_mag=+0.473 r_vec=+0.774)  DPS(r_dir=+0.558 r_mag=+0.484 r_vec=+0.689)  B(r_dir=+0.711 r_mag=+0.294 r_vec=+0.385)
+  seed 287 (px=90): MCG(r_dir=+0.616 r_mag=+0.843 r_vec=+0.898)  DPS(r_dir=+0.588 r_mag=+0.854 r_vec=+0.918)  B(r_dir=+0.462 r_mag=+0.567 r_vec=+0.476)
+  seed 294 (px=90): MCG(r_dir=+0.428 r_mag=+0.811 r_vec=+0.801)  DPS(r_dir=+0.422 r_mag=+0.856 r_vec=+0.848)  B(r_dir=+0.496 r_mag=+0.621 r_vec=+0.511)
+  seed 301 (px=90): MCG(r_dir=+0.434 r_mag=+0.679 r_vec=+0.506)  DPS(r_dir=+0.161 r_mag=+0.682 r_vec=+0.493)  B(r_dir=+0.682 r_mag=+0.357 r_vec=+0.318)
+  seed 308 (px=90): MCG(r_dir=+0.767 r_mag=+0.770 r_vec=+0.914)  DPS(r_dir=+0.736 r_mag=+0.865 r_vec=+0.904)  B(r_dir=+0.610 r_mag=+0.564 r_vec=+0.706)
+  seed 315 (px=90): MCG(r_dir=+0.787 r_mag=+0.813 r_vec=+0.897)  DPS(r_dir=+0.884 r_mag=+0.902 r_vec=+0.928)  B(r_dir=+0.429 r_mag=+0.573 r_vec=+0.570)
+  seed 322 (px=90): MCG(r_dir=+0.624 r_mag=+0.158 r_vec=+0.490)  DPS(r_dir=+0.564 r_mag=+0.086 r_vec=+0.386)  B(r_dir=+0.702 r_mag=+0.194 r_vec=+0.216)
+  seed 329 (px=90): MCG(r_dir=+0.584 r_mag=+0.681 r_vec=+0.704)  DPS(r_dir=+0.608 r_mag=+0.710 r_vec=+0.737)  B(r_dir=+0.488 r_mag=+0.450 r_vec=+0.543)
+  seed 336 (px=90): MCG(r_dir=+0.373 r_mag=+0.907 r_vec=+0.950)  DPS(r_dir=+0.357 r_mag=+0.889 r_vec=+0.931)  B(r_dir=+0.134 r_mag=+0.649 r_vec=+0.473)
+  seed 343 (px=90): MCG(r_dir=+0.638 r_mag=+0.645 r_vec=+0.908)  DPS(r_dir=+0.532 r_mag=+0.587 r_vec=+0.706)  B(r_dir=+0.307 r_mag=+0.344 r_vec=+0.288)

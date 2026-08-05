@@ -1,0 +1,25 @@
+Uncertainty calibration -- MCG-linear vs DPS-linear vs StreamDDPM (full pipeline) vs UnconstrainedStream
+FIXED coverage: exactly 90 pixels every seed (all methods share the SAME path)
+50 seeds (0..343), n=10
+UnconstrainedStream inference steps: 100 (rerun compute-matched with the others; was originally 20)
+
+MCG-linear
+  r_dir: mean=+0.643 std=0.174
+  r_mag: mean=+0.717 std=0.187
+  r_vec: mean=+0.812 std=0.137
+
+DPS-linear
+  r_dir: mean=+0.632 std=0.203
+  r_mag: mean=+0.719 std=0.183
+  r_vec: mean=+0.795 std=0.147
+
+StreamDDPM (full pipeline)
+  r_dir: mean=+0.415 std=0.185
+  r_mag: mean=+0.466 std=0.149
+  r_vec: mean=+0.404 std=0.195
+
+UnconstrainedStream (100 steps)
+  r_dir: mean=+0.401 std=0.195
+  r_mag: mean=+0.528 std=0.173
+  r_vec: mean=+0.630 std=0.141
+

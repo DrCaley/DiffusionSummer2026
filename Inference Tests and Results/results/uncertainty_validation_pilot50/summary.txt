@@ -1,0 +1,65 @@
+Uncertainty calibration -- Model A (linear, MCG z=0.04 ensemble) vs Model B (StreamDDPM direction, ancestral ensemble)
+50 seeds, n=10 ensemble/neighbours, path_steps=90
+Total wall time: 67.8 min
+
+A (linear, MCG)
+  r_dir (direction-only) : mean=+0.642  std=0.168
+  r_mag (magnitude-only) : mean=+0.725  std=0.192
+  r_vec (mag + angle)    : mean=+0.818  std=0.141
+
+B (StreamDDPM, ancestral)
+  r_dir (direction-only) : mean=+0.425  std=0.203
+  r_mag (magnitude-only) : mean=-0.066  std=0.216
+  r_vec (mag + angle)    : mean=-0.055  std=0.211
+
+Per-seed breakdown:
+  seed   0: A(r_dir=+0.931 r_mag=+0.936 r_vec=+0.958)  B(r_dir=+0.567 r_mag=-0.030 r_vec=-0.070)
+  seed   7: A(r_dir=+0.785 r_mag=+0.686 r_vec=+0.829)  B(r_dir=+0.507 r_mag=+0.454 r_vec=+0.200)
+  seed  14: A(r_dir=+0.736 r_mag=+0.813 r_vec=+0.836)  B(r_dir=+0.306 r_mag=-0.243 r_vec=-0.292)
+  seed  21: A(r_dir=+0.438 r_mag=+0.935 r_vec=+0.939)  B(r_dir=+0.260 r_mag=-0.217 r_vec=-0.195)
+  seed  28: A(r_dir=+0.866 r_mag=+0.833 r_vec=+0.954)  B(r_dir=+0.321 r_mag=+0.009 r_vec=+0.084)
+  seed  35: A(r_dir=+0.175 r_mag=+0.920 r_vec=+0.928)  B(r_dir=+0.441 r_mag=-0.198 r_vec=-0.154)
+  seed  42: A(r_dir=+0.478 r_mag=+0.867 r_vec=+0.890)  B(r_dir=+0.251 r_mag=-0.180 r_vec=-0.160)
+  seed  49: A(r_dir=+0.788 r_mag=+0.910 r_vec=+0.968)  B(r_dir=+0.527 r_mag=-0.302 r_vec=-0.277)
+  seed  56: A(r_dir=+0.445 r_mag=+0.697 r_vec=+0.729)  B(r_dir=+0.399 r_mag=+0.175 r_vec=+0.195)
+  seed  63: A(r_dir=+0.849 r_mag=+0.424 r_vec=+0.696)  B(r_dir=+0.617 r_mag=-0.014 r_vec=+0.104)
+  seed  70: A(r_dir=+0.865 r_mag=+0.807 r_vec=+0.783)  B(r_dir=+0.365 r_mag=+0.318 r_vec=+0.159)
+  seed  77: A(r_dir=+0.624 r_mag=+0.859 r_vec=+0.906)  B(r_dir=+0.487 r_mag=-0.320 r_vec=-0.331)
+  seed  84: A(r_dir=+0.659 r_mag=+0.763 r_vec=+0.850)  B(r_dir=+0.212 r_mag=-0.203 r_vec=-0.224)
+  seed  91: A(r_dir=+0.592 r_mag=+0.759 r_vec=+0.834)  B(r_dir=+0.637 r_mag=-0.033 r_vec=+0.059)
+  seed  98: A(r_dir=+0.811 r_mag=+0.798 r_vec=+0.815)  B(r_dir=+0.139 r_mag=-0.279 r_vec=-0.261)
+  seed 105: A(r_dir=+0.473 r_mag=+0.613 r_vec=+0.759)  B(r_dir=+0.213 r_mag=-0.041 r_vec=-0.029)
+  seed 112: A(r_dir=+0.766 r_mag=+0.652 r_vec=+0.714)  B(r_dir=+0.469 r_mag=-0.276 r_vec=-0.229)
+  seed 119: A(r_dir=+0.601 r_mag=-0.048 r_vec=+0.175)  B(r_dir=+0.213 r_mag=-0.181 r_vec=-0.199)
+  seed 126: A(r_dir=+0.557 r_mag=+0.893 r_vec=+0.934)  B(r_dir=+0.365 r_mag=-0.355 r_vec=-0.395)
+  seed 133: A(r_dir=+0.779 r_mag=+0.802 r_vec=+0.854)  B(r_dir=+0.048 r_mag=-0.105 r_vec=-0.099)
+  seed 140: A(r_dir=+0.567 r_mag=+0.693 r_vec=+0.895)  B(r_dir=-0.155 r_mag=-0.200 r_vec=-0.157)
+  seed 147: A(r_dir=+0.438 r_mag=+0.650 r_vec=+0.796)  B(r_dir=+0.154 r_mag=-0.103 r_vec=-0.090)
+  seed 154: A(r_dir=+0.670 r_mag=+0.603 r_vec=+0.525)  B(r_dir=+0.139 r_mag=+0.034 r_vec=-0.145)
+  seed 161: A(r_dir=+0.635 r_mag=+0.484 r_vec=+0.848)  B(r_dir=+0.438 r_mag=-0.002 r_vec=+0.032)
+  seed 168: A(r_dir=+0.794 r_mag=+0.611 r_vec=+0.758)  B(r_dir=+0.477 r_mag=-0.133 r_vec=-0.137)
+  seed 175: A(r_dir=+0.847 r_mag=+0.913 r_vec=+0.940)  B(r_dir=+0.642 r_mag=-0.006 r_vec=+0.196)
+  seed 182: A(r_dir=+0.741 r_mag=+0.708 r_vec=+0.866)  B(r_dir=+0.762 r_mag=+0.069 r_vec=+0.337)
+  seed 189: A(r_dir=+0.705 r_mag=+0.605 r_vec=+0.710)  B(r_dir=+0.788 r_mag=-0.060 r_vec=+0.013)
+  seed 196: A(r_dir=+0.645 r_mag=+0.902 r_vec=+0.892)  B(r_dir=+0.624 r_mag=-0.389 r_vec=-0.416)
+  seed 203: A(r_dir=+0.686 r_mag=+0.525 r_vec=+0.662)  B(r_dir=+0.239 r_mag=-0.060 r_vec=-0.084)
+  seed 210: A(r_dir=+0.342 r_mag=+0.893 r_vec=+0.862)  B(r_dir=+0.566 r_mag=-0.322 r_vec=-0.256)
+  seed 217: A(r_dir=+0.451 r_mag=+0.601 r_vec=+0.886)  B(r_dir=+0.334 r_mag=+0.018 r_vec=+0.111)
+  seed 224: A(r_dir=+0.645 r_mag=+0.706 r_vec=+0.766)  B(r_dir=+0.395 r_mag=-0.001 r_vec=+0.081)
+  seed 231: A(r_dir=+0.692 r_mag=+0.888 r_vec=+0.920)  B(r_dir=+0.346 r_mag=-0.237 r_vec=-0.264)
+  seed 238: A(r_dir=+0.936 r_mag=+0.876 r_vec=+0.876)  B(r_dir=+0.663 r_mag=-0.156 r_vec=-0.128)
+  seed 245: A(r_dir=+0.906 r_mag=+0.863 r_vec=+0.920)  B(r_dir=+0.352 r_mag=+0.622 r_vec=+0.484)
+  seed 252: A(r_dir=+0.448 r_mag=+0.806 r_vec=+0.881)  B(r_dir=+0.278 r_mag=-0.094 r_vec=-0.142)
+  seed 259: A(r_dir=+0.490 r_mag=+0.647 r_vec=+0.767)  B(r_dir=+0.305 r_mag=+0.155 r_vec=-0.048)
+  seed 266: A(r_dir=+0.775 r_mag=+0.569 r_vec=+0.612)  B(r_dir=+0.602 r_mag=-0.267 r_vec=-0.401)
+  seed 273: A(r_dir=+0.773 r_mag=+0.907 r_vec=+0.932)  B(r_dir=+0.544 r_mag=-0.307 r_vec=-0.383)
+  seed 280: A(r_dir=+0.481 r_mag=+0.463 r_vec=+0.759)  B(r_dir=+0.765 r_mag=-0.170 r_vec=-0.091)
+  seed 287: A(r_dir=+0.597 r_mag=+0.777 r_vec=+0.934)  B(r_dir=+0.453 r_mag=+0.282 r_vec=+0.354)
+  seed 294: A(r_dir=+0.389 r_mag=+0.854 r_vec=+0.846)  B(r_dir=+0.534 r_mag=-0.109 r_vec=-0.168)
+  seed 301: A(r_dir=+0.451 r_mag=+0.842 r_vec=+0.805)  B(r_dir=+0.675 r_mag=-0.126 r_vec=-0.011)
+  seed 308: A(r_dir=+0.777 r_mag=+0.758 r_vec=+0.908)  B(r_dir=+0.669 r_mag=+0.093 r_vec=+0.258)
+  seed 315: A(r_dir=+0.755 r_mag=+0.805 r_vec=+0.853)  B(r_dir=+0.517 r_mag=+0.068 r_vec=+0.136)
+  seed 322: A(r_dir=+0.629 r_mag=+0.167 r_vec=+0.495)  B(r_dir=+0.693 r_mag=-0.288 r_vec=-0.192)
+  seed 329: A(r_dir=+0.624 r_mag=+0.691 r_vec=+0.723)  B(r_dir=+0.625 r_mag=-0.173 r_vec=+0.085)
+  seed 336: A(r_dir=+0.509 r_mag=+0.921 r_vec=+0.964)  B(r_dir=+0.182 r_mag=+0.191 r_vec=+0.217)
+  seed 343: A(r_dir=+0.491 r_mag=+0.623 r_vec=+0.954)  B(r_dir=+0.296 r_mag=+0.414 r_vec=+0.163)
