@@ -1,0 +1,10 @@
+Linear-Baseline vs Linear-Perceptual  —  RePaint r=10  T=1000  stride=10
+Baseline   checkpoint : /workspace/DiffusionSummer2026/Repaint vs DPS/best-model-linear-curldiv-gaussian/checkpoints_linear/best_model_linear.pt
+Perceptual checkpoint : /workspace/DiffusionSummer2026/Perceptual Loss/checkpoints_linear_plain/best_model_linear.pt
+N seeds               : 20
+Path steps            : 150
+
+Model                 Mean RMSE  Std RMSE  Mean MagErr  Mean AngErr(deg)  Mean Time(s)
+----------------------------------------------------------------------------------------
+Linear-Baseline          0.1309    0.0474       0.0791             43.48          6.26
+Linear-Perceptual        0.1273    0.0769       0.0542             51.21          6.22

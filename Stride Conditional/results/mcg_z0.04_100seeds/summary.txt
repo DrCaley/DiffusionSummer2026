@@ -1,0 +1,113 @@
+Stride Conditional (v_angle_vort), MCG z=0.04, 100 seeds
+checkpoint : checkpoints_v_angle_vort/best_model_linear.pt
+epoch=40  best_val=0.11151
+T=1000  stride=10  path_steps=150
+Total wall time: 4.2 min
+
+Mean RMSE : 0.07425
+Std       : 0.02787
+Min       : 0.03181
+Max       : 0.16086
+Mean time/sample: 2.52s
+
+Per-seed breakdown:
+  seed   0: RMSE=0.0724
+  seed   7: RMSE=0.0713
+  seed  14: RMSE=0.0685
+  seed  21: RMSE=0.0537
+  seed  28: RMSE=0.0919
+  seed  35: RMSE=0.0469
+  seed  42: RMSE=0.0421
+  seed  49: RMSE=0.0933
+  seed  56: RMSE=0.0415
+  seed  63: RMSE=0.0546
+  seed  70: RMSE=0.0492
+  seed  77: RMSE=0.0564
+  seed  84: RMSE=0.0510
+  seed  91: RMSE=0.0573
+  seed  98: RMSE=0.0677
+  seed 105: RMSE=0.0452
+  seed 112: RMSE=0.0490
+  seed 119: RMSE=0.0426
+  seed 126: RMSE=0.0406
+  seed 133: RMSE=0.0836
+  seed 140: RMSE=0.0663
+  seed 147: RMSE=0.1319
+  seed 154: RMSE=0.0636
+  seed 161: RMSE=0.1593
+  seed 168: RMSE=0.1050
+  seed 175: RMSE=0.0696
+  seed 182: RMSE=0.0536
+  seed 189: RMSE=0.0581
+  seed 196: RMSE=0.0681
+  seed 203: RMSE=0.0610
+  seed 210: RMSE=0.0491
+  seed 217: RMSE=0.0476
+  seed 224: RMSE=0.0658
+  seed 231: RMSE=0.0394
+  seed 238: RMSE=0.0591
+  seed 245: RMSE=0.1189
+  seed 252: RMSE=0.1142
+  seed 259: RMSE=0.1106
+  seed 266: RMSE=0.1030
+  seed 273: RMSE=0.0647
+  seed 280: RMSE=0.0697
+  seed 287: RMSE=0.1217
+  seed 294: RMSE=0.0587
+  seed 301: RMSE=0.0529
+  seed 308: RMSE=0.1594
+  seed 315: RMSE=0.0625
+  seed 322: RMSE=0.0800
+  seed 329: RMSE=0.0455
+  seed 336: RMSE=0.1103
+  seed 343: RMSE=0.0318
+  seed 350: RMSE=0.0373
+  seed 357: RMSE=0.1609
+  seed 364: RMSE=0.0952
+  seed 371: RMSE=0.0635
+  seed 378: RMSE=0.0855
+  seed 385: RMSE=0.0631
+  seed 392: RMSE=0.0926
+  seed 399: RMSE=0.0654
+  seed 406: RMSE=0.0867
+  seed 413: RMSE=0.0539
+  seed 420: RMSE=0.0444
+  seed 427: RMSE=0.0849
+  seed 434: RMSE=0.0649
+  seed 441: RMSE=0.0573
+  seed 448: RMSE=0.0395
+  seed 455: RMSE=0.0378
+  seed 462: RMSE=0.0577
+  seed 469: RMSE=0.0707
+  seed 476: RMSE=0.0731
+  seed 483: RMSE=0.0873
+  seed 490: RMSE=0.0758
+  seed 497: RMSE=0.0475
+  seed 504: RMSE=0.0672
+  seed 511: RMSE=0.0743
+  seed 518: RMSE=0.0620
+  seed 525: RMSE=0.0882
+  seed 532: RMSE=0.0996
+  seed 539: RMSE=0.0882
+  seed 546: RMSE=0.0720
+  seed 553: RMSE=0.0633
+  seed 560: RMSE=0.0756
+  seed 567: RMSE=0.1014
+  seed 574: RMSE=0.0612
+  seed 581: RMSE=0.1592
+  seed 588: RMSE=0.0851
+  seed 595: RMSE=0.0712
+  seed 602: RMSE=0.1414
+  seed 609: RMSE=0.0603
+  seed 616: RMSE=0.0575
+  seed 623: RMSE=0.0546
+  seed 630: RMSE=0.0885
+  seed 637: RMSE=0.0822
+  seed 644: RMSE=0.0878
+  seed 651: RMSE=0.0667
+  seed 658: RMSE=0.0689
+  seed 665: RMSE=0.0916
+  seed 672: RMSE=0.0819
+  seed 679: RMSE=0.0700
+  seed 686: RMSE=0.0848
+  seed 693: RMSE=0.0951

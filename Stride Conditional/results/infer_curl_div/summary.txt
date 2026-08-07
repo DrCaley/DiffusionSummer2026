@@ -1,0 +1,8 @@
+Model1_curl_div
+checkpoint: checkpoints_curl_div/best_model_linear.pt
+loss_type=curl_div  epoch=70  best_val=0.00024
+n_samples=50  stride=10  path_steps=150
+
+Mean RMSE   : 0.16061
+Mean MagErr : 0.09583
+Mean AngErr : 48.65 deg

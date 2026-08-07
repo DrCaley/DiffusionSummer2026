@@ -1,0 +1,16 @@
+Warm-started / few-step diffusion (SDEdit-style)
+Hetero checkpoint : /root/NeuralOperator/checkpoints_fno_hetero/best_fno_hetero.pt
+DDPM checkpoint   : /root/NeuralOperator/checkpoints_fno_ddpm/best_fno_ddpm_linear.pt
+N seeds           : 20
+N runs/t0         : 10
+Stride            : 5
+
+Deterministic guess (t0=0, FNOHetero mean): RMSE=0.0530
+
+    t0  Mean RMSE  Avg run std  RMSE inflation  Mean AngErr  Avg ang std
+------------------------------------------------------------------------
+    20     0.0528       0.0002         -0.0002        26.99         0.27
+    50     0.0530       0.0004         -0.0000        27.25         0.51
+   100     0.0536       0.0007         +0.0006        28.01         0.75
+   200     0.0552       0.0017         +0.0022        29.46         1.49
+   400     0.0598       0.0042         +0.0068        32.11         2.92

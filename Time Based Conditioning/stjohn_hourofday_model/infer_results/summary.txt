@@ -1,0 +1,7 @@
+HourOfDay  (RePaint r=1, stride=10, path_steps=150)
+checkpoint: checkpoints_hourofday/best_model_linear.pt
+n_samples=50
+
+Mean RMSE   : 0.29095
+Mean MagErr : 0.13337
+Mean AngErr : 85.66 deg

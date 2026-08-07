@@ -1,0 +1,10 @@
+Physics-Informed vs Linear-CurlDiv  —  RePaint r=1  T=1000  stride=10
+Physics checkpoint : /workspace/DiffusionSummer2026/Physics Informed/best_model_physics_ocean.pt
+Linear  checkpoint : /workspace/DiffusionSummer2026/Repaint vs DPS/best-model-linear-curldiv-gaussian/checkpoints_linear/best_model_linear.pt
+N seeds            : 100
+Path steps         : 150
+
+Model                 Mean RMSE  Std RMSE  Mean MagErr  Mean AngErr(deg)  Mean Time(s)
+----------------------------------------------------------------------------------------
+Physics-Informed         0.1377    0.0581       0.0953             59.66          0.63
+Linear-CurlDiv           0.1647    0.0760       0.0838             59.49          0.63
