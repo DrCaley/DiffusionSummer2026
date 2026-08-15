@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "scratch-preview",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8741", "--directory", "/private/tmp/claude-501/-Users-henryw-Documents-DiffusionSummer2026/30575884-b813-48ca-b38d-80f7ac33ef0f/scratchpad"],
+      "port": 8741
+    }
+  ]
+}
