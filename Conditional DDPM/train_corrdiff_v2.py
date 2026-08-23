@@ -111,6 +111,19 @@ def parse_args():
     p.add_argument("--mean_type", choices=["vcnn", "prior"], default="vcnn")
     p.add_argument("--prior_mean_ckpt", default="Models/prior_mean/prior_mean_last.pt")
     p.add_argument("--noise_max", type=float, default=0.3, help="max obs-noise as frac of signal std")
+    p.add_argument("--init_from", default=None,
+                   help="warm-start model+EMA from an existing corrdiff_v2 checkpoint. "
+                        "Used to FINE-TUNE the released model on a new observation "
+                        "process rather than retraining from scratch; the channel "
+                        "layout must match exactly or loading is refused.")
+    p.add_argument("--obs_timing", default="simultaneous",
+                   choices=("simultaneous", "timed"),
+                   help='"timed" samples each observation from the field at the '
+                        "moment the robot reached that cell (0.628 cells/30 s), so "
+                        "the field evolves under the vehicle as it does in reality. "
+                        "The target stays the clean end-of-run frame. Adds no "
+                        "channels and changes no architecture -- only the "
+                        "observation values the model is trained to trust.")
     p.add_argument("--noise_cond", type=int, default=0,
                    help="1=feed the sampled noise level as a conditioning channel (sensor-error dial)")
     p.add_argument("--use_dist", type=int, default=1, help="1=append distance-to-obs channel")
@@ -142,13 +155,18 @@ def main():
     use_dist = bool(args.use_dist)
     noise_cond = bool(args.noise_cond)
     assert not (noise_cond and args.noise_max <= 0), "--noise_cond needs --noise_max > 0"
-    print(f"device={device}  CorrDiff v2  mean={args.mean_type}  noise_max={args.noise_max}  "
+    print(f"device={device}  CorrDiff v2  obs_timing={args.obs_timing}  "
+          f"mean={args.mean_type}  noise_max={args.noise_max}  "
           f"noise_cond={noise_cond}  dist={use_dist}  smoke={args.smoke}")
 
     train_ds = ConditionalOceanDataset(args.pickle, split=0, lags=args.lags,
-        data_mean=0.0, data_std=args.data_std, path_steps=args.path_steps, deterministic=False)
+        data_mean=0.0, data_std=args.data_std, path_steps=args.path_steps,
+        deterministic=False, obs_timing=args.obs_timing)
+    # Validation uses the SAME observation timing as training, otherwise val loss
+    # would be measured on a different task than the one being optimised.
     val_ds = ConditionalOceanDataset(args.pickle, split=1, lags=args.lags,
-        data_mean=0.0, data_std=args.data_std, path_steps=90, deterministic=True)
+        data_mean=0.0, data_std=args.data_std, path_steps=90,
+        deterministic=True, obs_timing=args.obs_timing)
     land = train_ds.land_mask.cpu().numpy().astype(bool); ocean_np = ~land
     ocean_t = torch.from_numpy(ocean_np); ocean_dev = ocean_t.to(device).float()[None, None]
     cond_ch = cond_channels(args.lags, has_bathy=getattr(train_ds, "has_bathy", False))
@@ -161,6 +179,19 @@ def main():
     prior_mean = PriorMean(args.prior_mean_ckpt, device) if args.mean_type == "prior" else None
     model = UNet(in_ch=2 + total_cond, base_ch=args.base_ch, time_dim=args.time_dim, out_ch=2).to(device)
     print(f"params={sum(p.numel() for p in model.parameters()):,}")
+    if args.init_from:
+        ck0 = torch.load(args.init_from, map_location="cpu", weights_only=False)
+        for k, want in (("total_cond", total_cond), ("cond_ch", cond_ch),
+                        ("use_dist", use_dist), ("noise_cond", noise_cond)):
+            got = ck0.get(k)
+            if got is not None and bool(got) != bool(want) and got != want:
+                raise ValueError(
+                    f"--init_from checkpoint has {k}={got}, this run builds {want}; "
+                    f"refusing to load mismatched weights.")
+        model.load_state_dict(ck0["ema"] if "ema" in ck0 else ck0["model"])
+        print(f"warm-started from {args.init_from} "
+              f"(epoch {ck0.get('epoch')}, obs_timing={ck0.get('obs_timing', 'simultaneous')})")
+
     ema = copy.deepcopy(model).eval()
     for p in ema.parameters():
         p.requires_grad_(False)
@@ -215,6 +246,7 @@ def main():
             torch.save({"model": model.state_dict(), "ema": ema.state_dict(), "epoch": ep,
                         "cond_ch": cond_ch, "total_cond": total_cond, "use_dist": use_dist,
                         "noise_cond": noise_cond, "mean_type": args.mean_type,
+                        "obs_timing": args.obs_timing,
                         "noise_max": args.noise_max, "data_std": args.data_std,
                         "lags": args.lags, "args": vars(args)},
                        os.path.join(args.save_dir, "corrdiff_v2_last.pt"))

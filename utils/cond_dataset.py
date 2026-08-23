@@ -54,6 +54,12 @@ _N_OBS_CH  = 4   # obs_u, obs_v, path_mask, dist_to_path
 _N_GEOM_CH = 3   # coord_x, coord_y, dist_coast  (+ 1 if bathy present)
 
 
+# Vehicle speed used by obs_timing="timed": the collaborator's measured rate for
+# the real robot. One walk step advances one cell, so a step costs 30/0.628 s.
+ROBOT_CELLS_PER_30S = 0.628
+SEC_PER_STEP = 30.0 / ROBOT_CELLS_PER_30S          # ~47.8 s per cell
+
+
 def cond_channels(lags=DEFAULT_LAGS, has_bathy: bool = False) -> int:
     """Total conditioning-channel count for a given set of lags."""
     geom_ch = _N_GEOM_CH + (1 if has_bathy else 0)
@@ -214,6 +220,7 @@ class ConditionalOceanDataset(Dataset):
         path_steps=150,
         deterministic: bool = False,
         straight_bias: float = 0.75,
+        obs_timing: str = "simultaneous",
     ):
         self.lags = tuple(int(l) for l in lags)
         if not self.lags:
@@ -222,6 +229,10 @@ class ConditionalOceanDataset(Dataset):
         self.path_steps = path_steps
         self.deterministic = deterministic
         self.straight_bias = straight_bias
+        if obs_timing not in ("simultaneous", "timed"):
+            raise ValueError(
+                f'obs_timing must be "simultaneous" or "timed"; got {obs_timing!r}')
+        self.obs_timing = obs_timing
 
         with open(pickle_path, "rb") as f:
             data = pickle.load(f)
@@ -291,6 +302,46 @@ class ConditionalOceanDataset(Dataset):
             return int(rng.integers(lo, hi + 1))
         return int(self.path_steps)
 
+    def _timed_obs_field(self, f: int, path_mask: np.ndarray,
+                         visit_step: np.ndarray, n_steps: int) -> torch.Tensor:
+        """The field AS THE ROBOT SAW IT: each cell holds the value at the moment
+        it was last visited, linearly interpolated between hourly frames.
+
+        A cell last occupied at step s of an n-step run is (n-1-s) steps stale,
+        and one step costs SEC_PER_STEP, so the reading comes from fractional
+        frame ``f - age_hours``. Only path cells are altered; the rest of the
+        returned field is never read by observation_channels().
+
+        Frames strictly after ``f`` are never touched -- reading one would leak
+        the future into the observations.
+        """
+        age_h = ((n_steps - 1) - visit_step.astype(np.float64)) * SEC_PER_STEP / 3600.0
+        pos = f - age_h                                   # fractional frame index
+        i0 = np.floor(pos).astype(np.int64)
+        w = (pos - i0).astype(np.float32)
+
+        if int(i0[path_mask].min()) < 0:
+            raise ValueError(
+                f"target frame {f} with a {n_steps}-step path reaches back before "
+                f"the start of the array; shorten --path_steps or raise max_lag.")
+
+        out = self.fields[f].clone()                       # (2, H, W)
+        for v in np.unique(i0[path_mask]):
+            sel = path_mask & (i0 == v)
+            if not sel.any():
+                continue
+            sel_t = torch.from_numpy(sel)
+            ww = torch.from_numpy(w[sel])                  # (n_sel,)
+            if v >= f:
+                # age rounds to zero: the freshest reading IS the target frame.
+                # Do not blend -- fields[v + 1] would be a future frame.
+                out[:, sel_t] = self.fields[f][:, sel_t]
+            else:
+                a = self.fields[v][:, sel_t]
+                b = self.fields[v + 1][:, sel_t]
+                out[:, sel_t] = a * (1.0 - ww) + b * ww
+        return out
+
     def __len__(self) -> int:
         return len(self.valid)
 
@@ -302,11 +353,22 @@ class ConditionalOceanDataset(Dataset):
         seed = idx if self.deterministic else None
         rng  = np.random.default_rng(seed)
         n_steps  = self._sample_path_steps(rng)
-        path_mask = biased_walk_path(
-            self._land_np, n_steps=n_steps, seed=seed,
-            straight_bias=self.straight_bias,
-        )
+        if self.obs_timing == "timed":
+            path_mask, visit_step = biased_walk_path(
+                self._land_np, n_steps=n_steps, seed=seed,
+                straight_bias=self.straight_bias, return_visit_steps=True,
+            )
+            # Observations are what the robot actually measured (stale); the
+            # TARGET stays the clean end-of-run frame, so the model still learns
+            # to predict the present rather than the average of the past.
+            obs_field = self._timed_obs_field(f, path_mask, visit_step, n_steps)
+        else:
+            path_mask = biased_walk_path(
+                self._land_np, n_steps=n_steps, seed=seed,
+                straight_bias=self.straight_bias,
+            )
+            obs_field = target
 
-        obs  = observation_channels(target, path_mask, self._land_np)  # (4, H, W)
+        obs  = observation_channels(obs_field, path_mask, self._land_np)  # (4, H, W)
         cond = assemble_cond(obs, priors, self.geom)                   # (C, H, W)
         return {"target": target, "cond": cond}

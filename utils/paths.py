@@ -20,6 +20,14 @@ def random_walk_path(
 
     Returns:
         path_mask: (H, W) bool, True = cells the robot visited
+
+        If ``return_visit_steps`` is True, returns ``(path_mask, visit_step)``
+        where ``visit_step[r, c]`` is the index of the LAST step at which the
+        robot occupied that cell (-1 where never visited). The robot's clock
+        advances once per STEP, including steps that revisit a cell, so this is
+        what converts a path into observation times: a cell last seen at step s
+        of an n-step run is ``(n - 1 - s)`` steps stale. Revisited cells keep
+        their freshest reading, which is what a real vehicle would report.
     """
     rng = np.random.default_rng(seed)
     H, W = land_mask.shape
@@ -52,7 +60,8 @@ def biased_walk_path(
     n_steps:       int = 150,
     seed:          int | None = None,
     straight_bias: float = 0.75,
-) -> np.ndarray:
+    return_visit_steps: bool = False,
+):
     """
     Random walk with directional persistence: the robot strongly prefers
     to continue in its current direction, producing a roughly straight path
@@ -68,6 +77,14 @@ def biased_walk_path(
 
     Returns:
         path_mask: (H, W) bool, True = cells the robot visited
+
+        If ``return_visit_steps`` is True, returns ``(path_mask, visit_step)``
+        where ``visit_step[r, c]`` is the index of the LAST step at which the
+        robot occupied that cell (-1 where never visited). The robot's clock
+        advances once per STEP, including steps that revisit a cell, so this is
+        what converts a path into observation times: a cell last seen at step s
+        of an n-step run is ``(n - 1 - s)`` steps stale. Revisited cells keep
+        their freshest reading, which is what a real vehicle would report.
     """
     rng = np.random.default_rng(seed)
     H, W = land_mask.shape
@@ -81,6 +98,8 @@ def biased_walk_path(
 
     path_mask = np.zeros((H, W), dtype=bool)
     path_mask[r, c] = True
+    visit_step = np.full((H, W), -1, dtype=np.int32)
+    visit_step[r, c] = 0
 
     all_dirs = [(-1, 0), (1, 0), (0, -1), (0, 1)]
     cur_dir  = all_dirs[rng.integers(4)]
@@ -89,7 +108,7 @@ def biased_walk_path(
     visit_count = np.zeros((H, W), dtype=np.float32)
     visit_count[r, c] = 1.0
 
-    for _ in range(n_steps - 1):
+    for step in range(1, n_steps):
         valid = [
             (dr, dc)
             for dr, dc in all_dirs
@@ -123,7 +142,10 @@ def biased_walk_path(
         cur_dir = (dr, dc)
         visit_count[r, c] += 1.0
         path_mask[r, c] = True
+        visit_step[r, c] = step          # last visit wins: freshest reading
 
+    if return_visit_steps:
+        return path_mask, visit_step
     return path_mask
 
 
@@ -150,6 +172,14 @@ def basic_robot_path(
 
     Returns:
         path_mask: (H, W) bool, True = cells the robot visited
+
+        If ``return_visit_steps`` is True, returns ``(path_mask, visit_step)``
+        where ``visit_step[r, c]`` is the index of the LAST step at which the
+        robot occupied that cell (-1 where never visited). The robot's clock
+        advances once per STEP, including steps that revisit a cell, so this is
+        what converts a path into observation times: a cell last seen at step s
+        of an n-step run is ``(n - 1 - s)`` steps stale. Revisited cells keep
+        their freshest reading, which is what a real vehicle would report.
     """
     rng = np.random.default_rng(seed)
     H, W = land_mask.shape
