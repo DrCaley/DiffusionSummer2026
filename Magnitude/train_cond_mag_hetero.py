@@ -68,6 +68,8 @@ def parse_args():
     p.add_argument("--logvar_init", type=float, default=-2.0)
     p.add_argument("--logvar_min", type=float, default=-8.0)
     p.add_argument("--logvar_max", type=float, default=4.0)
+    p.add_argument("--abs_dist", type=int, default=0,
+                   help="add the fixed-scale distance-to-observation channel")
     p.add_argument("--num_workers", type=int,  default=4)
     p.add_argument("--warmup_epochs", type=int, default=2)
     p.add_argument("--min_lr_frac", type=float, default=0.05)
@@ -142,7 +144,8 @@ def main():
         _pdata = _pickle.load(_pf)
     has_bathy = "bathy" in _pdata
     del _pdata
-    cond_ch = cond_channels(lags, has_bathy=has_bathy)
+    cond_ch = cond_channels(lags, has_bathy=has_bathy,
+                            abs_dist=bool(args.abs_dist))
 
     data_mean, data_std = ConditionalOceanDataset.compute_stats(args.pickle, split=0)
     print(f"data_std = {data_std:.5f}  (component normalization)")
@@ -154,11 +157,11 @@ def main():
     train_ds = CondMagnitudeDataset(args.pickle, split=0, speed_mean=speed_mean,
                                     speed_std=speed_std, data_std=data_std,
                                     lags=lags, path_steps=path_steps,
-                                    deterministic=False)
+                                    deterministic=False, abs_dist=bool(args.abs_dist))
     val_ds   = CondMagnitudeDataset(args.pickle, split=1, speed_mean=speed_mean,
                                     speed_std=speed_std, data_std=data_std,
                                     lags=lags, path_steps=path_steps,
-                                    deterministic=True)
+                                    deterministic=True, abs_dist=bool(args.abs_dist))
 
     train_dl = DataLoader(train_ds, batch_size=args.batch, shuffle=True,
                           num_workers=args.num_workers, drop_last=True)
@@ -182,14 +185,20 @@ def main():
           f"new (uninitialised) = {missing}")
 
     # ---- freeze everything except the log-variance head ----
+    # Changing cond_ch changes the first conv's shape, so it cannot be warm-started
+    # and arrives randomly initialised. Freezing it there would leave the network's
+    # input layer as permanent noise, so anything that failed to load is trained too.
+    unloaded = {n.split(".")[0] for n in missing}
     if not args.train_backbone:
         trained = []
         for name, p in model.named_parameters():
-            if name.startswith("logvar_conv") or name.startswith("logvar_head"):
+            if (name.startswith("logvar_conv") or name.startswith("logvar_head")
+                    or name.split(".")[0] in unloaded):
                 p.requires_grad_(True); trained.append(name)
             else:
                 p.requires_grad_(False)
-        print(f"FROZEN backbone+mean; training only: {trained}")
+        print(f"FROZEN backbone+mean except un-warm-started layers; "
+              f"training: {trained}")
     params = [p for p in model.parameters() if p.requires_grad]
     n_train = sum(p.numel() for p in params)
     print(f"Trainable parameters: {n_train:,}")

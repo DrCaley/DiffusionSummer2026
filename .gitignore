@@ -43,3 +43,4 @@ env/
 # OS
 .DS_Store
 Thumbs.db
+Conditional DDPM/spread_targets_train.npy

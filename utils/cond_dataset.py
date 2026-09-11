@@ -51,6 +51,9 @@ DEFAULT_LAGS = (13, 25)
 
 # Number of conditioning channels that are NOT the temporal priors.
 _N_OBS_CH  = 4   # obs_u, obs_v, path_mask, dist_to_path
+#: Fixed divisor for the ABSOLUTE distance-to-observation channel. Must match
+#: `ddpm_library.corrdiff.conditioning.DIST_SCALE`, which CorrDiff trains with.
+DIST_SCALE = 20.0
 _N_GEOM_CH = 3   # coord_x, coord_y, dist_coast  (+ 1 if bathy present)
 
 
@@ -60,10 +63,18 @@ ROBOT_CELLS_PER_30S = 0.628
 SEC_PER_STEP = 30.0 / ROBOT_CELLS_PER_30S          # ~47.8 s per cell
 
 
-def cond_channels(lags=DEFAULT_LAGS, has_bathy: bool = False) -> int:
-    """Total conditioning-channel count for a given set of lags."""
+def cond_channels(lags=DEFAULT_LAGS, has_bathy: bool = False,
+                  abs_dist: bool = False) -> int:
+    """Total conditioning-channel count for a given set of lags.
+
+    ``abs_dist`` adds the fixed-scale distance-to-observation channel. The
+    per-frame-normalised ``dist_to_path`` says where a cell ranks within this
+    frame's coverage; the absolute one says how far away it actually is, so a
+    dense track and a sparse one stop looking identical.
+    """
     geom_ch = _N_GEOM_CH + (1 if has_bathy else 0)
-    return _N_OBS_CH + 2 * len(tuple(lags)) + geom_ch
+    return (_N_OBS_CH + (1 if abs_dist else 0)
+            + 2 * len(tuple(lags)) + geom_ch)
 
 
 def geometry_channels(land_mask: torch.Tensor,
@@ -117,7 +128,8 @@ def geometry_channels(land_mask: torch.Tensor,
 def observation_channels(field: torch.Tensor,
                          path_mask: np.ndarray,
                          land_np: np.ndarray,
-                         legacy: bool = False) -> torch.Tensor:
+                         legacy: bool = False,
+                         abs_dist: bool = False) -> torch.Tensor:
     """
     Build the 4 soft-observation channels by revealing ``field`` on a path.
 
@@ -150,9 +162,13 @@ def observation_channels(field: torch.Tensor,
     dist[land_np] = 0.0
     dist_t = torch.from_numpy(dist)[None]            # (1, H, W)
 
-    if legacy:
-        return torch.cat([obs, mask], dim=0)          # (3, H, W) — no dist_to_path
-    return torch.cat([obs, mask, dist_t], dim=0)     # (4, H, W)
+    chans = [obs, mask] if legacy else [obs, mask, dist_t]
+    if abs_dist:
+        # Fixed scale, NOT per-frame max, and land left unmasked -- matches
+        # `dist_channel` in the CorrDiff pipeline exactly.
+        raw = ndimage.distance_transform_edt(~pm_np).astype(np.float32) / DIST_SCALE
+        chans.append(torch.from_numpy(raw)[None])
+    return torch.cat(chans, dim=0)
 
 
 def assemble_cond(obs: torch.Tensor,
@@ -221,7 +237,9 @@ class ConditionalOceanDataset(Dataset):
         deterministic: bool = False,
         straight_bias: float = 0.75,
         obs_timing: str = "simultaneous",
+        abs_dist: bool = False,
     ):
+        self.abs_dist = bool(abs_dist)
         self.lags = tuple(int(l) for l in lags)
         if not self.lags:
             raise ValueError("lags must be non-empty")
@@ -369,6 +387,7 @@ class ConditionalOceanDataset(Dataset):
             )
             obs_field = target
 
-        obs  = observation_channels(obs_field, path_mask, self._land_np)  # (4, H, W)
+        obs  = observation_channels(obs_field, path_mask, self._land_np,
+                                    abs_dist=self.abs_dist)   # (4 or 5, H, W)
         cond = assemble_cond(obs, priors, self.geom)                   # (C, H, W)
         return {"target": target, "cond": cond}

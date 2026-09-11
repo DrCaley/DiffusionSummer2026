@@ -1,0 +1,19 @@
+{
+  "pickle": "Datasets/pickles/data_divfree_chrono.pickle",
+  "split": 0,
+  "lags": [
+    13,
+    25
+  ],
+  "data_mean": 0.0,
+  "data_std": 0.1062752902507782,
+  "path_steps": 90,
+  "n_emp": 80,
+  "guard": 48,
+  "min_sep": 12,
+  "n_frames": 11639,
+  "grid": [
+    94,
+    44
+  ]
+}

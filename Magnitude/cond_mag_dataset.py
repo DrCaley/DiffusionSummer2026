@@ -65,17 +65,19 @@ class CondMagnitudeDataset(Dataset):
 
     def __init__(self, pickle_path: str, split: int, speed_mean: float,
                  speed_std: float, data_std: float, lags=(13, 25),
-                 path_steps=(30, 200), deterministic: bool = False):
+                 path_steps=(30, 200), deterministic: bool = False,
+                 abs_dist: bool = False):
         self.ds = ConditionalOceanDataset(
             pickle_path, split=split, lags=lags, data_mean=0.0,
             data_std=data_std, path_steps=path_steps,
-            deterministic=deterministic)
+            deterministic=deterministic, abs_dist=abs_dist)
         self.land = self.ds.land_mask.cpu().numpy().astype(bool)
         self.ocean = ~self.land
         self.speed_mean = float(speed_mean)
         self.speed_std = float(speed_std)
         self.data_std = float(data_std)
-        self.cond_ch = self.ds.geom.shape[0] + 4 + 2 * len(lags)  # matches cond_channels(lags, has_bathy)
+        self.cond_ch = (self.ds.geom.shape[0] + 4 + (1 if abs_dist else 0)
+                        + 2 * len(lags))   # matches cond_channels(lags, has_bathy, abs_dist)
         self._ocean_ch = torch.from_numpy(self.ocean.astype(np.float32))[None]
 
     def __len__(self) -> int:
