@@ -1,8 +1,0 @@
-Model2_v_angle_vort (MCG, step_size=0.04)
-checkpoint: checkpoints_v_angle_vort/best_model_linear.pt
-loss_type=v_angle_vort  epoch=40  best_val=0.11151
-n_samples=50  stride=10  path_steps=150
-
-Mean RMSE   : 0.10273
-Mean MagErr : 0.05661
-Mean AngErr : 35.84 deg

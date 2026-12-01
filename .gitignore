@@ -1,46 +1,37 @@
-# Datasets — pickle / .mat files are too large for GitHub (any depth)
+# Data: pickles and .mat exports are too large for GitHub (kept locally in Datasets/)
 data.pickle
 Datasets/**/*.pickle
 Datasets/**/*.mat
 Datasets/*.pickle
 Datasets/*.mat
-
-# Generated visualisation images and run outputs (re-created by scripts)
 Datasets/**/*.png
 Datasets/*.png
-Images/
-Conditional DDPM/results/
-DDPM/best_model_results/
-eddies/eddy_catalog.json
-eddies/*.png
 
-# Model checkpoints (binary weights)
+# Model checkpoints (binary weights) live in Models/
 *.pt
 *.pth
 Models/
 checkpoints*/
+
+# Run outputs and local-only material
+results/
+Images/
+_old_local/
 
 # Python cache
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-
-# Jupyter
 .ipynb_checkpoints/
 
-# Local environment file
+# Local environment
 .env
-
-# Virtual environments
 .venv/
 venv/
 env/
-
-# Editor
 .vscode/
 
 # OS
 .DS_Store
 Thumbs.db
-Conditional DDPM/spread_targets_train.npy
