@@ -4,9 +4,9 @@ The single place for this project's history, results, decisions and open issues.
 before working on the project, and add to the timeline after every run (date, command, numbers
 with units, verdict). README.md covers layout and how to run.
 
-Last updated 2026-11-30.
+Last updated 2026-12-02.
 
-## 1. Status (2026-11-30)
+## 1. Status (2026-12-02)
 
 - **Goal:** reconstruct full 2D current fields (u, v) from the sparse observations an AUV
   collects along its path (about 2-4% of ocean cells), with calibrated uncertainty a planner
@@ -17,6 +17,17 @@ Last updated 2026-11-30.
   stay out of this public repo until then.
 - **Now:** generalize beyond the single 94 x 44 Ram Head crop to new locations, starting from
   the full-island dataset (section 3). Data blockers come first (section 6).
+- **Latest result (Experiment 02, 2026-12-02):** each of the four test sites held out in
+  turn. Unseen, VCNN-Residual's vector RMSE is 22-118% higher than when the site is in
+  training (pooled 0.1259 vs 0.0772 m/s), most at the two fastest sites (north passage 0.2007
+  vs 0.0921, west edge 0.1628 vs 0.1100), where calibrated 90% coverage falls to 0.655 and
+  0.701. It still beats the V-CNN and the GP at every unseen site in RMSE and CRPS. A post hoc
+  diagnostic traces north passage's failure mostly to flow faster than anything its fold
+  trained on. West edge's error gap is what its speed predicts; its coverage is lost in fast
+  flow far from the path, where the unseen spread grows with distance from the observations
+  but hardly with flow speed. At both, the calibrated spread stays at its seen level while the
+  error grows. Details in section 4, Phase 5, and
+  `experiments/exp02_other_folds/README.md`.
 - **Repos:**
   - this repo: data builders and training code (cleaned 2026-11-30, section 7);
   - [DDPMLibrary](https://github.com/DrCaley/DDPMLibrary): inference wrappers, shipped
@@ -42,6 +53,7 @@ Last updated 2026-11-30.
 | code deleted 2026-11-30 | git history at `96c4968` (tag `pre-cleanup-2026-11-30` if created) |
 | RePaint training code | DDPMLibrary `research/repaint/` |
 | GPU work | vast.ai box (ephemeral; anything only on it is lost when it dies, as on 2026-08-11) |
+| experiments | `experiments/expNN_*/`: frozen spec (README.md), `run.sh`; outputs in `results/expNN/` and `Models/expNN/` (gitignored) |
 
 ## 3. Data
 
@@ -94,12 +106,13 @@ Found 2026-11-30, to resolve before any training on it:
    NaN masks differ. Probably the surface layer or another run. Ask the provider. Until then,
    full-island numbers are not comparable with paper 1, and any Ram Head comparison needs the
    crop re-extracted from this file.
-2. **`data/build_full_island_dataset.py` has two bugs (never run).** (a) 1,238 cells inside
-   `mask` are NaN in every frame (all coast-adjacent, depth 5-15 m) and are never zeroed, so
-   the FFT projection turns every frame all-NaN. (b) It keeps lat x lon order, but the models
-   need H = east-west, so divergence and curl would be taken along the wrong axes; transpose
-   to (N, 2, 329, 242). Also: write a memory-mapped array instead of an ~11.6 GB pickle, and
-   align the 14-day blocks with the Ram Head calendar.
+2. **The original builder had two bugs (never run; rewritten 2026-11-30).** (a) 2,075 cells
+   inside `mask` are NaN in every hour (1,238 in u, 1,508 in v, 671 in both; static over time;
+   all coast-adjacent) and were never zeroed, so the FFT projection would have turned every
+   frame all-NaN. (b) It kept lat x lon order, but the models need H = east-west, so divergence
+   and curl would have been taken along the wrong axes. The rewrite (`data/build_full_island_
+   dataset.py`) treats all 2,075 cells as land, stores (hour, 2, 329, 242) as a memory-mapped
+   `.npy`, aligns the 14-day blocks with the Ram Head calendar, and checks itself (`--verify`).
 3. **Flow regimes differ.** North-channel and west-edge tiles have 18-20% of cells faster
    than Ram Head's 99th-percentile speed; the east bays average ~0.07 m/s.
 
@@ -387,12 +400,89 @@ Vorticity RMSE: CorrDiff 0.01219 (corr 0.725), DistAttn 0.01385 (0.634), Stream 
 Stream 0.50, GP 0.30. Seconds per field on a Titan Xp: CorrDiff 1.2, DistAttn (10 draws)
 16.1, Stream 0.3, RePaint 49.7, GP (CPU) 7.0.
 
-### Phase 5: submission to now (2026-09-14 to 11-30)
+### Phase 5: submission to now (2026-09-14 to 12-02)
 
 - 2026-09-14: paper 1 submitted; its experiments ran in Seth's planner.
 - No commits to this repo or DDPMLibrary from mid-September until the 2026-11-30 cleanup.
 - 2026-11-30: next goal set (generalize to new locations); full-island data inspected
   (section 3); repo cleaned and reorganized (section 7).
+- 2026-11-30: window rules settled (60-95% ocean, a headland tip inside, clear of the held-out
+  site + 1 km, training hours only); test sites Ram Head, north passage, east bays, west edge.
+- 2026-11-30 (06:52 UTC 12-01): **Experiment 01 launched** (VCNN-Residual, Ram Head held out;
+  spec `experiments/exp01_ramhead_fold/README.md`) on a vast.ai RTX 3060. Dataset build
+  `afc0632e333a`: data_std 0.163309 m/s; 12,576 train / 1,680 val / 1,799 test hours; 16,978
+  allowed windows, 11,266 in the Ram Head fold.
+- 2026-12-01 (16:27 UTC): **Experiment 01 done**; results in the spec and `results/exp01/`.
+  V-CNN best validation vector RMSE 0.1139 m/s (epoch 134). Test, 200 hours per site, Ram
+  Head never seen: VCNN-Residual 0.0942 m/s vs V-CNN 0.0979 and GP 0.1246; CRPS 0.0357 vs
+  0.0502 (V-CNN MAE) and 0.0499; calibrated 90% coverage 0.854 (GP 0.825), 0.801 in the
+  eddy-active third. Seen sites, same hours: north passage 0.0917, east bays 0.0384, west
+  edge 0.1101 m/s, coverage 0.87-0.94. Verdict: best of the three at the unseen site, but
+  the gain over the V-CNN mean is small there (3.8%, against 5-18% at the seen sites) and
+  calibration fitted in the training region under-covers. Relative to current speed, Ram
+  Head's error matches east bays', so one fold cannot separate "unseen" from "harder site".
+- 2026-12-01: **Experiment 02 set up** (`experiments/exp02_other_folds/`): the other three
+  folds with experiment 01's recipe, plus a cross-fold analysis fixed before the run (each
+  site unseen in one fold vs seen in three, same test cases). Every fold now has its own
+  validation cases in `fold_cases.json` (Ram Head's are experiment 01's; `cases.json` and
+  the dataset id unchanged). Experiment 01's slow GP was diagnosed: each worker started 64
+  OpenBLAS threads on the box's 7.7-core quota; with one thread a case takes 0.4 s instead of
+  about 100 s, and errors agree within 2e-5 m/s. The code that ran experiment 01 is archived
+  in `results/exp01/code_as_run/` (gitignored). Pre-launch checks on the box: all four folds
+  pass the dataset rules; experiment 01's checkpoints re-scored with the new code
+  (`results/exp02/ramhead`) match experiment 01 exactly for VCNN-Residual and V-CNN on all
+  800 cases, GP within 2e-5 m/s; evaluation took 27 min instead of 6.5 h.
+- 2026-12-01 (20:06 UTC): **Experiment 02 launched** (`run.sh`: north passage, east bays,
+  west edge, then `cross_fold.py`), same box; expected about 10.5 h.
+- 2026-12-02 (06:31 UTC): **Experiment 02 done** (10 h 25 min); results in the spec,
+  `results/exp02/` and `results/exp02/cross_fold.md`. VCNN-Residual vector RMSE, unseen vs
+  seen (mean of the three folds that trained there): Ram Head 0.0942 vs 0.0690 m/s (+37%),
+  north passage 0.2007 vs 0.0921 (+118%), east bays 0.0461 vs 0.0377 (+22%), west edge 0.1628
+  vs 0.1100 (+48%); pooled gap +0.0488 m/s (+0.0444 to +0.0531), unseen worse in 87% of
+  cases. V-CNN gaps similar (+24% to +85%). Calibrated 90% coverage unseen / seen: 0.854 /
+  0.901, 0.655 / 0.911, 0.942 / 0.927, 0.701 / 0.864. Paired at each unseen site,
+  VCNN-Residual still beats its V-CNN and the GP in RMSE and CRPS, but the GP's coverage holds
+  better at north passage (0.963) and west edge (0.809). Verdict: an unseen site costs most
+  where the flow is fastest, and calibration fitted on the training region fails there; Ram
+  Head's experiment-01 error was mostly the cost of being unseen (0.0690 m/s when seen). All
+  numbers re-computed independently from the per-case files.
+- 2026-12-02: **Experiment 02 post hoc diagnostic** (`experiments/exp02_other_folds/diagnose.py`,
+  README section "Post hoc diagnostic"; questions and reading written before running; outputs
+  `results/exp02/diagnostic/`). North passage is mostly a speed-range problem: holding it out
+  drops the fold's training p99 speed to 0.473 m/s (0.80-0.85 in the other folds), 24.5% of
+  its test cells are faster and carry 54% of the unseen V-CNN's squared error, and the unseen
+  V-CNN reproduces 67% of the true RMS speed (92% seen); in-range cells are still 1.55 times
+  worse. West edge is not (0.7% of cells above its fold's p99); cause open. At every site the
+  unseen penalty grows with the hour's speed. Calibration fails where the residual model's
+  spread stays at its seen level (0.95 and 0.94 times) while the error grows (2.18 and 1.48
+  times). Ran on the box after the laptop failed the V-CNN reproduction check (Voronoi ties,
+  section 5).
+- 2026-12-02: **West edge follow-up** (`experiments/exp02_other_folds/diagnose_west_edge.py`,
+  README section "Follow-up: what makes west edge fail"; questions written before running;
+  outputs `results/exp02/diagnostic/west_edge/`, including the box's V-CNN predictions for all
+  800 cases and four folds). At matched speed west edge's unseen error gap is no larger than
+  Ram Head's (+12% vs +29% at 0.1-0.2 m/s, +36% vs +48% at 0.2-0.3), so its gap is its
+  speed; its coverage drop is about twice Ram Head's (-0.091 vs -0.031, -0.142 vs -0.077), so
+  its calibration fails beyond its speed, with the spread too small even when seen. Not the
+  open western boundary (unseen / seen ratio flat from the edge inward), not clearly distance
+  from the path. Its flow runs NW-SE (68% of its kinetic energy) while every fold's training
+  runs mostly W (50-65%), and the band next to the boundary is hard for every model; neither
+  separates unseen from seen. What sets the residual model's spread there is untested (needs
+  per-cell re-sampling on the GPU).
+- 2026-12-02: **Follow-up 2: where west edge loses coverage**
+  (`experiments/exp02_other_folds/diagnose_spread.py`, README section "Follow-up 2"; questions
+  and reading written before running; outputs `results/exp02/diagnostic/spread/`, including the
+  re-sampled VCNN-Residual ensembles at west edge and Ram Head under all four folds; box, 31
+  min). The re-sampling reproduced `per_case.csv` exactly. 84% of west edge's coverage gap lies
+  10 or more cells from the path and 78% in cells faster than 0.2 m/s. There the unseen spread
+  is no larger than the seen while the error is 1.3-1.6 times: the spread grows with distance
+  from the path (0.006 to 0.073 m/s) but hardly with speed (0.057 to 0.068 m/s from the slowest
+  to the fastest cells, while the error goes from 0.061 to 0.235). At Ram Head the unseen
+  spread is 1.07-1.34 times the seen in every group, which keeps its coverage. Not the v
+  component (56% of west edge's gap, 70% of Ram Head's) and not a boundary layer (cells 20-39
+  from the edge are as over-represented as the 20 next to it). West edge's weaker calibration
+  when seen is mostly its larger share of fast cells (seen coverage within 0.022 of Ram Head's
+  at matched cell speed).
 
 ## 5. Open issues
 
@@ -406,12 +496,27 @@ Stream 0.50, GP 0.30. Seconds per field on a Titan Xp: CorrDiff 1.2, DistAttn (1
 - Seth's planner zeroes priors and uses a single draw; fixing that is the cheapest gain for
   any planning experiment.
 - Missing trainers: DistAttn and V-CNN (section 7).
+- Voronoi ties (found 2026-12-02): where a cell is equally far from two path cells,
+  `build_voronoi_input` takes whichever one scipy's cKDTree returns, and that differs between
+  scipy 1.17.1 (laptop `.venv`) and 1.18.1 (GPU box). 4-30 cells per case differ; per-case
+  V-CNN errors move by 1e-5 m/s typically and up to 0.004 m/s. Paths and the other input
+  channels are identical. Experiment 01-02 numbers reproduce exactly only in the box's
+  environment; a fixed tie-break (e.g. lowest path index) would change every V-CNN input, so
+  it waits for the next retraining.
 
 ## 6. Next: generalizing to new locations
 
 Order of work:
 1. **Data first**: ask the provider which variable `full_dataset.mat` holds (or get a 5 m
-   export); fix the two builder bugs; memory-mapped output; calendar-aligned splits.
+   export). The builder is fixed (2026-11-30). Experiment 01 ran on the file as it is, with the
+   field difference recorded (`experiments/exp01_ramhead_fold/README.md`).
+   The other three folds ran as Experiment 02 (done 2026-12-02, section 4): the unseen-site
+   gap is largest, and calibration fails, at the two fastest sites (north passage, west edge).
+   Post hoc (2026-12-02): north passage's failure is mostly flow beyond its fold's training
+   range (so that fold is already a regime-extrapolation test, item 7). West edge's error
+   gap is its speed, and its coverage is lost in fast flow far from the path, where the unseen
+   spread grows with distance from the observations but hardly with flow speed (follow-up 2).
+   At both, the spread does not grow with the error when unseen.
 2. **Spatial hold-out benchmark**: split the island into ~6 regions (Ram Head, south shelf,
    east bays, north channel, west sound, north shelf) with a guard band between them; train
    on some, test on held-out regions during held-out time blocks.

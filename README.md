@@ -11,13 +11,14 @@ current work extends it to the full island and new locations.
 
 | folder | contents |
 |---|---|
-| `common/` | shared code: datasets (`dataset.py`, `cond_dataset.py`), robot paths (`paths.py`), diffusion core (`diffusion.py`, `div_free_noise.py`, `loss_functions.py`), UNets (`model.py`), divergence-free projection (`divfree_projection.py`) |
-| `data/` | dataset builders: Ram Head chronological pickles, full-island pickle, bathymetry, lag analysis, `.mat` preview |
-| `corrdiff/` | CorrDiff: V-CNN mean + residual diffusion. `train_corrdiff.py` (base), `train_corrdiff_v2.py` (paper configuration) |
+| `common/` | shared code: datasets (`dataset.py`, `cond_dataset.py`, `window_dataset.py` for full-island windows), robot paths (`paths.py`), diffusion core (`diffusion.py`, `div_free_noise.py`, `loss_functions.py`), UNets (`model.py`), divergence-free projection (`divfree_projection.py`) |
+| `data/` | dataset builders: Ram Head chronological pickles, full-island windows (`build_full_island_dataset.py`), bathymetry, lag analysis, `.mat` preview |
+| `corrdiff/` | CorrDiff: V-CNN mean + residual diffusion. `train_corrdiff.py` (base), `train_corrdiff_v2.py` (paper configuration), `train_vcnn_residual.py` + `eval_windows.py` (full-island windows) |
 | `stream/` | Stream: direction network (`train_direction.py`, stream function, divergence-free) and the speed network chain (`train_magnitude.py` -> `train_cond_mag.py` -> `train_cond_mag_hetero.py`) |
 | `distattn/` | DistAttn: README only, the trainer is not in any repo |
-| `baselines/` | `vcnn.py` (V-CNN model), `baseline_adapters.py` (V-CNN / GP / SOM wrappers), `som_baseline.py` (SOM codebook) |
-| `tests/` | `test_divfree_projection.py` |
+| `baselines/` | `vcnn.py` (V-CNN model), `train_vcnn.py` (V-CNN trainer, full-island windows), `baseline_adapters.py` (V-CNN / GP / SOM wrappers), `som_baseline.py` (SOM codebook) |
+| `experiments/` | one folder per experiment: frozen spec (`README.md`), `run.sh`, results summary |
+| `tests/` | `test_divfree_projection.py`, `test_window_dataset.py` |
 
 Not in git: `Datasets/` (raw `.mat` exports and pickles) and `Models/` (checkpoints).
 Inference wrappers, shipped weights and the audited metric suite live in
